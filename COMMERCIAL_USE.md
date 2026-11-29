@@ -6,6 +6,8 @@ Tars 是基于 Lody 的独立桌面项目。上游基线为 `f958e5cd6ac7551a5e2
 
 Lody 主仓的 Apache-2.0 允许商业使用、修改、分发和收费。向他人分发时，附上许可证，在改过的文件标明修改，保留适用的版权、专利、商标及署名声明，并传递上游提供的适用 NOTICE 声明。上游名称可用于说明来源，商标授权或官方背书需要另行取得。Tars 使用自己的产品名、图标和项目地址。[上游许可证](https://github.com/LodyAI/Lody/blob/f958e5cd6ac7551a5e2e47b497d44c01caf633c5/LICENSE) · [Apache-2.0 第 4、6 条](https://www.apache.org/licenses/LICENSE-2.0)
 
+若接入 LoroHub LLC 提供的托管服务，账号、席位、订阅及服务使用另受 Lody 服务条款约束。公开源码的许可本身并未授予代售其云服务或共享付费账号的权利。[Lody 官方服务条款](https://lody.ai/terms/)
+
 ## 桌面安装包
 
 渲染器直接包含 `@loro-dev/flock-wasm@0.5.0` 的 WebAssembly。macOS arm64 开发包内该文件的 SHA-256 为 `72d3f20b760209bb8e4094bd584accf9f30d4a9249e7e5f87f3cd29a32c93eb8`，与依赖包的 `bundler/flock_wasm_bg.wasm` 一致。其包清单、README 和许可证均标明 AGPL-3.0-only。[Flock 0.5.0 包信息](https://www.npmjs.com/package/@loro-dev/flock-wasm/v/0.5.0)
