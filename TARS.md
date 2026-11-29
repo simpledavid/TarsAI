@@ -45,7 +45,7 @@ The desktop is built with Node 24.22.3 and pnpm 10.20.0. Verification on
 - Components: 5,545 passed. CLI: 5,534 passed, 4 skipped.
 - Shared/rest packages: 3,905 passed, 11 skipped. Client E2EE: 175 passed.
 - Repository script and site-docs suites passed. Electron core suites passed;
-  all 123 release-configuration tests passed after selecting the cloud fixture
+  all 124 release-configuration tests passed after selecting the cloud fixture
   for the retained upstream cloud release tests.
 - Isolated Electron acceptance: local bootstrap (8 steps) and fixture session
   lifecycle (6 steps) passed, including stopping/deleting the session and releasing
@@ -59,8 +59,21 @@ The host's npm proxy points to an unavailable local port. Validation used
 `FORCE_COLOR` for deterministic subprocess output; global settings were untouched.
 
 A compiled desktop or fixture-based chat does not prove real Codex account access
-or a signed/notarized public release. Packaging and final desktop results are
-recorded below after the final artifact is checked.
+or a signed/notarized public release. The final macOS arm64 development artifact is
+`apps/electron/dist/mac-arm64/Tars.app` (runtime source commit `3b11839`).
+
+Packaged verification passed: app name/version/bundle ID, `tars`/`tars-local`
+registration with no Lody update feed, native CLI and SQLite/custody probes,
+local workspace named Tars, CLI `running` / `ready` / `owned`, and an editable
+chat composer after onboarding. The packaged app exited cleanly. The app uses
+an ad-hoc signature and has not been notarized by Apple.
+
+The packaged launch probe used a short `/tmp/tars-smoke-*` data directory;
+macOS's Unix socket path limit rejects the longer default temporary-directory
+prefix. Packaged preferences use the app's dedicated `Tars Desktop` directory:
+the upstream development-only preferences override is intentionally ignored.
+The screenshot and synthetic probe report are retained beside this checkout as
+`tars-packaged-smoke.png` and `packaged-smoke-result.json`.
 
 The packaged launch exposed a missing local build exclusion: workspace TypeScript
 was being required directly from `app.asar/node_modules`. Local and cloud builds
