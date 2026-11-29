@@ -30,6 +30,8 @@ LODY_DATA_DIR="$PWD/.tars-dev-data" corepack pnpm start:local
 names. They do not select Lody's production data directory in the local build.
 Desktop resource links use `tars://`; the private local scheme is `tars-local://`.
 Automatic updates and publishing are disabled for this initial local distribution.
+See the [desktop isolation decision](.agents/notes/implemented/architecture/2026-11-29-tars-fork.md)
+for the data paths, protocol names and update settings used by this fork.
 
 ## Validation
 

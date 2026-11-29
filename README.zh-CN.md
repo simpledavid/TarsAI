@@ -21,6 +21,7 @@ Agent 数据保存在 `~/.tars`，桌面偏好使用独立的 `Tars Desktop` 目
 
 首版使用 `tars://` 会话链接和 `tars-local://` 本地协议，关闭自动更新及发布。
 内部 `@lody/*`、`LODY_*`、ACP/MCP 名称暂时保留，以保持上游兼容。
+数据目录、协议名和更新设置的取舍见[桌面隔离设计记录](.agents/notes/implemented/architecture/2026-11-29-tars-fork.zh.md)。
 
 构建及检查命令见 [英文说明](README.md)，范围和验证记录见 [TARS.md](TARS.md)。
 

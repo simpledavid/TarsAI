@@ -91,8 +91,9 @@ All 26 files under its `Contents/Resources/legal` matched their sources byte
 for byte, including the Sparkle framework license from its pinned source
 revision `b6496a74a087257ef5e6da1c5b29a447a60f5bd7`. The Flock WASM inside
 `app.asar` matched the installed dependency. The embedded native probes and
-strict code-signature verification passed. A temporary JDK 21 also passed
-all 148 Android custody assertions and the Java/JS interoperability test.
+strict code-signature verification passed. The complete mobile-capacitor test
+suite passed with a temporary JDK 21, including all 148 Android custody
+assertions and the Java/JS interoperability test.
 
 Crapper, Dryer and Mutator are not installed on this host; their metrics and
 mutation coverage are not claimed. Existing Vitest, Node tests, type checking,
