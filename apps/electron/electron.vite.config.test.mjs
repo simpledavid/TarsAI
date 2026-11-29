@@ -1,4 +1,6 @@
+/** Modified for Tars packaged workspace dependencies; see TARS.md. */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { loadConfigFromFile } from 'electron-vite'
@@ -22,6 +24,21 @@ const cloudEnv = {
   VITE_ELECTRON_UPDATE_URL: 'https://updates.example.test/production',
   VITE_ELECTRON_UPDATE_CHANNEL: 'latest'
 }
+test('local main compiles workspace TypeScript instead of requiring source packages at runtime', async (t) => {
+  const old = { ...process.env }
+  t.after(() => {
+    process.env = old
+  })
+  delete process.env.VITE_LODY_PLATFORM
+  const built = await config()
+  const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+  for (const name of Object.keys(manifest.dependencies).filter((name) =>
+    name.startsWith('@lody/')
+  )) {
+    assert.ok(built.main.build.externalizeDeps.exclude.includes(name), name)
+  }
+  assert.ok(built.main.build.externalizeDeps.include.includes('better-sqlite3'))
+})
 test('default local discards inherited cloud values and telemetry', async (t) => {
   const old = { ...process.env }
   t.after(() => {

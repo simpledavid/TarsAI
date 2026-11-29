@@ -1,3 +1,4 @@
+/** Modified for Tars: share workspace bundling ownership with the local build. */
 import { isLoroStreamsWebSocketEnabled } from '../../packages/shared/src/loro-streams-websocket'
 import { resolveSessionShareOrigin } from '../../scripts/session-share-origin.mjs'
 import { preservePdfWorkerExports } from '../../packages/components/vite-pdf-worker'
@@ -27,7 +28,7 @@ import { resolveCloudElectronUpdateConfig } from './sparkle-packaging.mjs'
 import { resolveElectronReleaseProfile } from './release-profile.mjs'
 
 const electronDir = __dirname
-const electronWorkspaceDeps = Object.keys(
+export const electronWorkspaceDeps = Object.keys(
   (
     JSON.parse(fs.readFileSync(resolve(electronDir, 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>

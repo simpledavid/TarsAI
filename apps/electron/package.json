@@ -44,7 +44,8 @@
     "package:nightly:mac": "node package-electron.mjs --production --mac --arm64 --x64 --publish never",
     "package:nightly:win": "node package-electron.mjs --production --win --x64 --publish never",
     "package:nightly:linux": "node package-electron.mjs --production --linux snap --x64 --publish never && node package-electron.mjs --production --linux AppImage deb --x64 --publish never",
-    "package:nightly:linux-arm64": "node package-electron.mjs --production --linux AppImage deb --arm64 --publish never"
+    "package:nightly:linux-arm64": "node package-electron.mjs --production --linux AppImage deb --arm64 --publish never",
+    "package:dev:mac-arm64": "node scripts/package-electron.mjs --dir --mac --arm64 -c.mac.identity=- -c.mac.entitlements=build/entitlements.mac.inherit.plist"
   },
   "dependencies": {
     "@better-auth/electron": "catalog:",

@@ -62,6 +62,13 @@ A compiled desktop or fixture-based chat does not prove real Codex account acces
 or a signed/notarized public release. Packaging and final desktop results are
 recorded below after the final artifact is checked.
 
+The packaged launch exposed a missing local build exclusion: workspace TypeScript
+was being required directly from `app.asar/node_modules`. Local and cloud builds
+now share the existing workspace dependency inventory, with a failing-then-passing
+configuration test and a real packaged launch probe. The development packaging
+command uses the existing native-library entitlements for its ad-hoc signature;
+default release entitlements stay unchanged.
+
 Crapper, Dryer and Mutator are not installed on this host; their metrics and
 mutation coverage are not claimed. Existing Vitest, Node tests, type checking,
 boundary checks and native Electron acceptance are used instead.

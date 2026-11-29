@@ -39,6 +39,16 @@ corepack pnpm format:check
 corepack pnpm build
 ```
 
+For a local Apple Silicon development app after building:
+
+```sh
+corepack pnpm --dir apps/electron run package:dev:mac-arm64
+```
+
+This produces `apps/electron/dist/mac-arm64/Tars.app`. It is ad-hoc signed and
+not notarized. The development command allows native library loading without an
+Apple Team ID; the default release entitlements remain unchanged.
+
 ## License and origin
 
 Based on Lody commit `f958e5cd6ac7551a5e2e47b497d44c01caf633c5`.

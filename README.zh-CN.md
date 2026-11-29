@@ -24,6 +24,10 @@ Agent 数据保存在 `~/.tars`，桌面偏好使用独立的 `Tars Desktop` 目
 
 构建及检查命令见 [英文说明](README.md)，范围和验证记录见 [TARS.md](TARS.md)。
 
+本地 Apple Silicon 开发包：先执行 `corepack pnpm build`，再运行
+`corepack pnpm --dir apps/electron run package:dev:mac-arm64`。
+产物为 `apps/electron/dist/mac-arm64/Tars.app`，使用临时签名，未做 Apple 公证。
+
 基线：`f958e5cd6ac7551a5e2e47b497d44c01caf633c5`。
 保留 [Apache-2.0 许可证](LICENSE) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
 原生移动端有独立许可（包含 AGPL-3.0-only），不属于本次桌面版交付。

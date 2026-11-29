@@ -1,4 +1,5 @@
-import cloudConfig from './electron.cloud.config'
+/** Modified for Tars packaged workspace dependencies; see TARS.md. */
+import cloudConfig, { electronWorkspaceDeps } from './electron.cloud.config'
 import { execSync } from 'node:child_process'
 import fs from 'node:fs'
 import { resolve } from 'node:path'
@@ -105,8 +106,7 @@ export default defineConfig((context) => {
             '@devframes/agentic',
             '@devframes/hub',
             '@devframes/json-render',
-            '@lody/cli-supervisor',
-            '@lody/shared',
+            ...electronWorkspaceDeps,
             'devframe',
             'effect'
           ]
