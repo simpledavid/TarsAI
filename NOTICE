@@ -1,0 +1,22 @@
+Tars desktop
+
+Tars is an independent derivative of the Lody desktop workspace by LodyAI
+and the Lody contributors. Their copyright and attribution notices are retained.
+Upstream: https://github.com/LodyAI/Lody
+Source revision: f958e5cd6ac7551a5e2e47b497d44c01caf633c5
+Tars repository: https://github.com/simpledavid/TarsAI
+
+Tars changes include its desktop name and icon, bundle identity, local data
+paths, URL schemes, release settings and packaging. The app icons under
+apps/electron/build, apps/electron/resources/icon.png and
+packages/components/src/assets/lody-icon.png were replaced with Tars artwork.
+The Tars Git history identifies the files changed from the upstream revision.
+Lody trademarks belong to their respective owners.
+
+Lody's native iOS client originates with Innei and the lody-ios contributors.
+The Android client also uses their cloud protocol runtime. See apps/mobile/README.md
+in the source tree for their attribution and the licenses for those components.
+
+The upstream Apache License is in LICENSE. Third-party code and assets carry
+their own terms. The desktop embeds @loro-dev/flock-wasm under AGPL-3.0-only.
+See THIRD_PARTY_NOTICES.md and COMMERCIAL_USE.md.

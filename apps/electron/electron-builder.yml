@@ -12,6 +12,28 @@ directories:
 # then boot the packed CLI as a regression smoke.
 beforePack: ./scripts/eb-before-pack.mjs
 afterPack: ./scripts/eb-after-pack.mjs
+extraResources:
+  - from: ../..
+    to: legal
+    filter:
+      - LICENSE
+      - NOTICE
+      - COMMERCIAL_USE.md
+      - THIRD_PARTY_NOTICES.md
+      - packages/components/src/**/LICENSE*
+      - packages/components/src/**/*.LICENSE*
+      - packages/components/src/lib/vscode-theme/bundled/NOTICE.md
+      - packages/e2ee-core/wasm/ed25519-strict/licenses/*.txt
+  - from: ../cli/node_modules/@loro-dev/flock-wasm/LICENSE
+    to: legal/flock-wasm/LICENSE
+  - from: node_modules/electron/dist/LICENSE
+    to: legal/electron/LICENSE
+  - from: node_modules/electron/dist/LICENSES.chromium.html
+    to: legal/electron/LICENSES.chromium.html
+  - from: node_modules/electron-sparkle-updater/LICENSE
+    to: legal/electron-sparkle-updater/LICENSE
+  - from: ../cli/node_modules/@anthropic-ai/claude-agent-sdk/LICENSE.md
+    to: legal/claude-agent-sdk/LICENSE.md
 files:
   - '!**/.vscode/*'
   - '!src/*'
@@ -79,6 +101,9 @@ nsis:
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
 mac:
+  extraResources:
+    - from: build/Sparkle-LICENSE.txt
+      to: legal/sparkle/LICENSE
   icon: build/icon.icns
   hardenedRuntime: true
   gatekeeperAssess: false
@@ -123,7 +148,7 @@ linux:
     - AppImage
     - snap
     - deb
-  maintainer: LodyAI
+  maintainer: simpledavid
   category: Utility
 appImage:
   artifactName: Tars-${version}-${arch}.${ext}

@@ -30,5 +30,5 @@ Agent 数据保存在 `~/.tars`，桌面偏好使用独立的 `Tars Desktop` 目
 
 基线：`f958e5cd6ac7551a5e2e47b497d44c01caf633c5`。
 保留 [Apache-2.0 许可证](LICENSE) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
-原生移动端有独立许可（包含 AGPL-3.0-only），不属于本次桌面版交付。
-Tars 是独立衍生项目，不是 Lody 官方发行版。
+Tars 独立维护。桌面版包含 AGPL-3.0-only 的 Flock WASM，向客户交付前请核对[商用与分发说明](COMMERCIAL_USE.md)。
+iOS 客户端源自 Innei 及 lody-ios 贡献者，Android 也使用其协议运行时。[移动端许可与致谢](apps/mobile/README.md#credits-and-origins)

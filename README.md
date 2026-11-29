@@ -54,5 +54,7 @@ Apple Team ID; the default release entitlements remain unchanged.
 Based on Lody commit `f958e5cd6ac7551a5e2e47b497d44c01caf633c5`.
 The root [Apache-2.0 license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 are retained. Fork changes and verification are documented in [TARS.md](TARS.md).
-Native mobile modules retain their own licenses, including AGPL-3.0-only;
-they are not part of this desktop milestone. Tars is not an official Lody release.
+The desktop embeds AGPL-3.0-only Flock WASM. Commercial distributors should
+review the [distribution conditions](COMMERCIAL_USE.md) before shipping.
+The native iOS client comes from Innei and the lody-ios contributors. Android
+reuses their protocol runtime. See the [mobile credits and licenses](apps/mobile/README.md#credits-and-origins).

@@ -2,8 +2,9 @@
 
 Tars is an independent local desktop fork of Lody, based on commit
 `f958e5cd6ac7551a5e2e47b497d44c01caf633c5` (2026-11-29 checkout).
-The branch is `feat/tars-foundation`; `upstream` tracks `LodyAI/Lody`.
-No destination repository or release service is configured.
+The project lives on `simpledavid/TarsAI` (`main`), with `LodyAI/Lody` tracked
+as `upstream`. The first three Tars changesets retain their original trees
+and identify the independent Tars automation as author.
 
 ## Scope
 
@@ -32,6 +33,9 @@ The modified files are visible in the fork's Git history and carry modification
 notices where the format permits. New Tars icon artwork lives in `branding/`;
 upstream copyright, Apache license and third-party notices remain in place.
 Native mobile code retains its separate licenses, including AGPL-3.0-only.
+The desktop also embeds AGPL-3.0-only Flock WASM. See the
+[commercial distribution notes](COMMERCIAL_USE.md) for the verified artifact
+and the corresponding-source obligations.
 
 The [fork isolation decision](.agents/notes/implemented/architecture/2026-11-29-tars-fork.md)
 explains why the product identity is separate while internal package names remain.
@@ -60,7 +64,7 @@ The host's npm proxy points to an unavailable local port. Validation used
 
 A compiled desktop or fixture-based chat does not prove real Codex account access
 or a signed/notarized public release. The final macOS arm64 development artifact is
-`apps/electron/dist/mac-arm64/Tars.app` (runtime source commit `3b11839`).
+`apps/electron/dist/mac-arm64/Tars.app` (packaged startup fix `a3f2b77f2`).
 
 Packaged verification passed: app name/version/bundle ID, `tars`/`tars-local`
 registration with no Lody update feed, native CLI and SQLite/custody probes,
@@ -81,6 +85,14 @@ now share the existing workspace dependency inventory, with a failing-then-passi
 configuration test and a real packaged launch probe. The development packaging
 command uses the existing native-library entitlements for its ad-hoc signature;
 default release entitlements stay unchanged.
+
+The distribution-notice update was verified by rebuilding the macOS arm64 app.
+All 26 files under its `Contents/Resources/legal` matched their sources byte
+for byte, including the Sparkle framework license from its pinned source
+revision `b6496a74a087257ef5e6da1c5b29a447a60f5bd7`. The Flock WASM inside
+`app.asar` matched the installed dependency. The embedded native probes and
+strict code-signature verification passed. A temporary JDK 21 also passed
+all 148 Android custody assertions and the Java/JS interoperability test.
 
 Crapper, Dryer and Mutator are not installed on this host; their metrics and
 mutation coverage are not claimed. Existing Vitest, Node tests, type checking,

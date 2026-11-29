@@ -1,5 +1,10 @@
 # Contributing Guide
 
+Tars fork modification: this guide below records the original Lody contribution
+terms and process for changes submitted to Lody. For work on Tars, use the
+[TarsAI repository](https://github.com/simpledavid/TarsAI). For downstream
+distribution, see the [Tars commercial use notes](COMMERCIAL_USE.md).
+
 Thank you for your interest in contributing to Lody! Bug reports, documentation improvements, tests, and new features are all welcome.
 
 ## Contribution Terms

@@ -1,5 +1,7 @@
 # Electron main process
 
+Modified for Tars. See the repository NOTICE for provenance.
+
 `CLAUDE.md` is a symlink to this file. Edit `AGENTS.md` only.
 Parent [module rules](../AGENTS.md) apply.
 
