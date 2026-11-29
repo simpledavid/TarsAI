@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 // @vitest-environment jsdom
 
 import { describe, expect, it } from 'vitest';
@@ -84,12 +85,12 @@ describe('VSCode diff theme registration', () => {
       expect(probe?.dataset.diffThemeName).toBe('');
 
       await act(async () => {
-        const theme = await getBundledVSCodeThemeById('vesper');
-        if (!theme) throw new Error('Vesper fixture is missing');
+        const theme = await getBundledVSCodeThemeById('tars-orbit');
+        if (!theme) throw new Error('Tars Orbit fixture is missing');
         await registerLodyVSCodeThemeForDiffs(theme);
       });
 
-      expect(probe?.dataset.diffThemeName).toBe('lody-vscode-vesper');
+      expect(probe?.dataset.diffThemeName).toBe('lody-vscode-tars-orbit');
     } finally {
       flushSync(() => {
         root?.unmount();

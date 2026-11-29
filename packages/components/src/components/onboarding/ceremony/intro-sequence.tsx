@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { normalizeSupportedLanguage } from '@lody/shared/language';
@@ -45,7 +46,7 @@ const INTRO_BEATS: IntroBeat[] = [
     titleKey: 'onboarding.intro.problem',
     titleFallback: 'Stay in the flow.',
     descriptionKey: 'onboarding.intro.problem.description',
-    descriptionFallback: 'Lody takes over, so the work keeps moving.',
+    descriptionFallback: 'Tars takes over, so the work keeps moving.',
     score: { energy: 0.22, layers: { pad: 1, arp: 0.08, bass: 0.2 } },
   },
   {

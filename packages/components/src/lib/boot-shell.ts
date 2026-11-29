@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 /** First-paint and React boot markup. No product CSS, fonts, or providers needed. */
 import { BOOT_SHELL_MARK_DATA_URL } from './boot-shell-mark';
 import { BOOT_SHELL_SIDEBAR_WIDTH } from './boot-shell-script';
@@ -6,18 +7,18 @@ import { WORKSPACE_FRAME_CSS } from './workspace-frame';
 /** Literal theme fallbacks are checked against the bundled themes. */
 export const BOOT_SHELL_COLORS = {
   light: {
-    canvas: '0 0% 97.6%',
-    sidebar: '0 0% 94.1%',
-    sidebarBorder: '0 0% 81.6%',
-    frameBorder: '0 0% 85.5%',
-    status: '0 0% 46.3%',
+    canvas: '228 55.6% 98.2%',
+    sidebar: '223.6 35.5% 93.9%',
+    sidebarBorder: '222.9 25.3% 83.7%',
+    frameBorder: '222.9 25.3% 83.7%',
+    status: '221.7 17.3% 40.8%',
   },
   dark: {
-    canvas: '220 7.3% 8%',
-    sidebar: '225 7.4% 10.6%',
-    sidebarBorder: '220 6.5% 18%',
-    frameBorder: '220 6.5% 18%',
-    status: '214.3 3.7% 62.5%',
+    canvas: '229.1 40.7% 10.6%',
+    sidebar: '226.2 38.2% 13.3%',
+    sidebarBorder: '224.1 23.3% 28.6%',
+    frameBorder: '224.1 23.3% 28.6%',
+    status: '220 21.7% 67.5%',
   },
 } as const;
 export const BOOT_SHELL_MARK_SIZE = 48;

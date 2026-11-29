@@ -1,11 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect x="48" y="48" width="928" height="928" rx="216" fill="#111820"/>
-  <g fill="#d8e0e8">
-    <rect x="228" y="270" width="124" height="488" rx="20"/>
-    <rect x="376" y="230" width="124" height="568" rx="20"/>
-    <rect x="524" y="230" width="124" height="568" rx="20"/>
-    <rect x="672" y="270" width="124" height="488" rx="20"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="plate" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#374460"/><stop offset=".5" stop-color="#20283f"/><stop offset="1" stop-color="#141829"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" x2=".8" y2="1">
+      <stop stop-color="#dedcff"/><stop offset="1" stop-color="#8982ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="7" y="7" width="114" height="114" rx="27" fill="url(#plate)" stroke="#606b88" stroke-width="1.2"/>
+  <g id="mark">
+    <path d="M23 38 59 29 58 48 38 55Z" fill="#94e5ee"/>
+    <path d="M63 28 105 38 89 53 72 48 64 97 48 83Z" fill="url(#fold)"/>
+    <path d="m64 97 8-49 9 3-6 34Z" fill="#676bd0"/>
   </g>
-  <path d="M236 492h108m40 0h108m40 0h108m40 0h108" stroke="#111820" stroke-width="18"/>
-  <rect x="397" y="296" width="82" height="18" rx="9" fill="#48c9b0"/>
 </svg>

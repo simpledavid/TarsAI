@@ -1,3 +1,5 @@
+// Modified for Tars. See NOTICE.
+import { BOOT_SHELL_COLORS } from '../src/lib/boot-shell';
 import { describe, expect, it } from 'vitest';
 import {
   createLodyThemeCssVariables,
@@ -82,7 +84,26 @@ describe('vscode-theme', () => {
         themes
           .filter((theme) => isSelectableBundledVSCodeThemeId(theme.id))
           .map((theme) => theme.id)
-      ).toEqual(['lody-light', 'vesper']);
+      ).toEqual(['tars-paper', 'tars-orbit']);
+      const orbit = await getBundledVSCodeThemeById('tars-orbit');
+      expect(orbit?.label).toBe('Tars Orbit');
+      expect(orbit?.colors['sideBar.background']).toBe('#151B2F');
+      expect(orbit?.colors['editor.background']).toBe('#101426');
+    });
+
+    it('paints the startup shell in the same palette as each Tars workspace', async () => {
+      for (const [mode, id] of [['light', 'tars-paper'], ['dark', 'tars-orbit']] as const) {
+        const theme = await getBundledVSCodeThemeById(id);
+        if (!theme) throw new Error('Missing Tars theme: ' + id);
+        const vars = createLodyThemeCssVariables(theme);
+        expect(BOOT_SHELL_COLORS[mode]).toEqual({
+          canvas: vars['--background'],
+          sidebar: vars['--sidebar-background'],
+          sidebarBorder: vars['--sidebar-border'],
+          frameBorder: vars['--border'],
+          status: vars['--muted-foreground'],
+        });
+      }
     });
 
     it('gives Lody Light legible muted text and recessed panels', async () => {

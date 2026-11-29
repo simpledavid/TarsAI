@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 export type ResolvedWindowTheme = 'light' | 'dark'
 export type NativeWindowThemeSource = ResolvedWindowTheme | 'system'
 
@@ -26,8 +27,8 @@ export function getInitialMainWindowThemeSource(
 }
 
 const WINDOW_BACKGROUND_COLORS: Record<ResolvedWindowTheme, string> = {
-  light: '#FFFFFF',
-  dark: '#131416'
+  light: '#F8F9FD',
+  dark: '#101426'
 }
 
 export const MAIN_WINDOW_TITLE_BAR_OVERLAY_HEIGHT = 36

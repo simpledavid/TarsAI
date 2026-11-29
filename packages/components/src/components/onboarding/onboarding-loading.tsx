@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 import { useEffect, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -63,7 +64,7 @@ export function OnboardingLoadingView({
         />
         <motion.img
           src={lodyLogo}
-          alt="Lody"
+          alt="Tars"
           animate={{ y: [0, -4, 0] }}
           transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
           {...stylex.props(onboardingLoadingSurface.logo)}

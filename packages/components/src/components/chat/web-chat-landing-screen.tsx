@@ -1,7 +1,9 @@
+// Modified for Tars. See NOTICE.
 import { useMemo, useState, type ReactNode, type Ref } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@lody/ui/tokens/colors.stylex';
 import { space } from '@lody/ui/tokens/scales.stylex';
+import tarsIcon from '@/assets/lody-icon.png';
 import type { DropZone } from '@/hooks/use-drop-zone';
 import { isElectronRenderer, isMacOSElectronRenderer, useElectronFullscreen } from '@/lib/electron';
 import { getSessionChatInputAreaShellClassName } from '@/components/sessions/session-chat-input-area';
@@ -19,13 +21,7 @@ import { themeColors } from '../../style/theme-colors.stylex';
 import { themeSpace } from '../../style/theme-scale.stylex';
 import { LandingStageContext, type LandingStage } from './landing-stage';
 
-/*
- * The stage above the docked composer: the heading, the ambient boards and the context switch
- * sit centred in THIS band, not on the whole page, so the group reads a touch above the page's
- * middle (the docked composer keeps its own height at the bottom). Both spacers shrink to
- * nothing before the content does, and the stage scrolls when the iPad soft keyboard shrinks
- * the area (the composer band lifts itself).
- */
+/** The scrollable stage shrinks before the docked composer when the keyboard opens. */
 const stage = stylex.create({
   root: {
     display: 'flex',
@@ -34,6 +30,7 @@ const stage = stylex.create({
     minHeight: 0,
     overflow: 'auto',
     paddingInline: space[4],
+    backgroundImage: 'radial-gradient(ellipse at 48% 0%, hsl(var(--primary) / 0.09), transparent 65%)',
   },
   above: { flex: '1 1 0%', minHeight: 0 },
   below: { flex: '1 1 0%', minHeight: 0 },
@@ -46,10 +43,18 @@ const stage = stylex.create({
   },
   /* A plain heading in the interface font; named so it glides when the boards below change
      height (`style/index.css`). */
+  greeting: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: space[3],
+    paddingBottom: space[4],
+    borderBottom: '1px solid hsl(var(--border) / 0.75)',
+  },
+  mark: { width: '44px', height: '44px', flexShrink: 0 },
   heading: {
     margin: 0,
-    fontSize: 'calc(var(--ui-font-size, 14px) * 36 / 14)',
-    lineHeight: 'calc(var(--ui-font-size, 14px) * 40 / 14)',
+    fontSize: 'clamp(1.35em, 2.8vw, 2.2em)',
+    lineHeight: 1.18,
     fontWeight: 600,
     letterSpacing: '-0.025em',
     color: colors.label,
@@ -177,9 +182,14 @@ export function WebChatLandingScreen({
         <div ref={setStageElement} {...stylex.props(stage.root)}>
           <div aria-hidden="true" {...stylex.props(stage.above)} />
           <div ref={setGroupElement} {...stylex.props(stage.group)}>
-            <h1 {...stylex.props(stage.heading)} style={{ viewTransitionName: 'home-heading' }}>
+            <ConversationColumn>
+              <div {...stylex.props(stage.greeting)}>
+                <img src={tarsIcon} alt="" {...stylex.props(stage.mark)} />
+                <h1 {...stylex.props(stage.heading)} style={{ viewTransitionName: 'home-heading' }}>
               {title}
-            </h1>
+                </h1>
+              </div>
+            </ConversationColumn>
             {/* The same column as the composer, so the card and the input share edges. */}
             {ambient != null ? (
               <LandingStageContext.Provider value={landingStage}>

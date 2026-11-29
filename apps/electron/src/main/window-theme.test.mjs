@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 import assert from 'node:assert/strict'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -45,7 +46,7 @@ void test('keeps Windows caption backgrounds transparent through theme changes',
   })
 
   applyResolvedWindowTheme(window, 'dark', 'win32')
-  assert.equal(window.backgroundColor, '#131416')
+  assert.equal(window.backgroundColor, '#101426')
   assert.deepEqual(window.overlay, {
     color: '#00000000',
     symbolColor: '#7A7D82',
@@ -53,7 +54,7 @@ void test('keeps Windows caption backgrounds transparent through theme changes',
   })
 
   applyResolvedWindowTheme(window, 'light', 'win32')
-  assert.equal(window.backgroundColor, '#FFFFFF')
+  assert.equal(window.backgroundColor, '#F8F9FD')
   assert.deepEqual(window.overlay, {
     color: '#00000000',
     symbolColor: '#3C4048',
@@ -61,7 +62,7 @@ void test('keeps Windows caption backgrounds transparent through theme changes',
   })
 
   applyResolvedWindowTheme(window, 'dark', 'darwin')
-  assert.equal(window.backgroundColor, '#131416')
+  assert.equal(window.backgroundColor, '#101426')
   assert.equal(window.overlay.symbolColor, '#3C4048')
 })
 

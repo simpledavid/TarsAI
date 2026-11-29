@@ -37,6 +37,15 @@ The desktop also embeds AGPL-3.0-only Flock WASM. See the
 [commercial distribution notes](COMMERCIAL_USE.md) for the verified artifact
 and the corresponding-source obligations.
 
+## Desktop appearance
+
+Tars Paper and Tars Orbit supply the light and dark workbench palettes. The
+appearance setting also follows the system. The native window, startup shell,
+editor, diff viewer and terminal draw from the selected appearance. The folded
+T in [branding/tars.svg](branding/tars.svg) is the source artwork for the
+app icon, navigation and startup mark. The Aqua Dock option uses the same
+silhouette. The four onboarding prints were generated for Tars.
+
 The [fork isolation decision](.agents/notes/implemented/architecture/2026-11-29-tars-fork.md)
 explains why the product identity is separate while internal package names remain.
 

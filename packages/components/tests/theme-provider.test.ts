@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 // @vitest-environment jsdom
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -11,8 +12,8 @@ import {
 } from '../src/theme-provider';
 
 // The app now ships exactly two themes, pinned by the provider.
-const FIXED_LIGHT_THEME_ID = 'lody-light';
-const FIXED_DARK_THEME_ID = 'vesper';
+const FIXED_LIGHT_THEME_ID = 'tars-paper';
+const FIXED_DARK_THEME_ID = 'tars-orbit';
 
 function ThemeProbe() {
   const { theme, previewTheme, setTheme } = useTheme();

@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 import { duration, radius, space } from '@lody/ui/tokens/scales.stylex';
 import { colors } from '@lody/ui/tokens/colors.stylex';
 import { avatar as avatarTokens } from '@lody/ui/avatar/avatar.tokens.stylex';
@@ -62,19 +63,20 @@ import {
   BookOpen,
   Bug,
   CalendarDays,
+  CalendarClock,
+  MessageSquarePlus,
+  ScanSearch,
   ClipboardList,
-  ListTodo,
   Github,
   Link2,
   ListFilter,
   MessageSquareMore,
   ArrowLeft,
   Plus,
-  Search,
   Settings,
   Users,
 } from 'lucide-react';
-import { MynauiEditOne } from '@lody/ui';
+import tarsIcon from '@/assets/lody-icon.png';
 import { SidebarHistoryControls, useNavigationAvailability } from './sidebar-history-controls';
 import {
   SessionList,
@@ -152,8 +154,7 @@ const shellStyles = stylex.create({
 
   relative: { position: 'relative' },
   navLabel: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  flexFill: { minWidth: 0, flex: '1 1 0%' },
-  currentInk: { color: 'currentColor' },
+  navIconActive: { color: themeColors.primary },
   nativeControl: {
     outlineStyle: { default: 'none', '@media (forced-colors: active)': 'solid' },
     outlineWidth: { default: null, '@media (forced-colors: active)': '2px' },
@@ -293,7 +294,11 @@ const shellStyles = stylex.create({
     justifyContent: 'space-between',
     gap: themeSpace[2],
   },
-  headerDesktop: { height: themeSpace[11], paddingInline: themeSpace[1.5] },
+  headerDesktop: {
+    height: themeSpace[11],
+    paddingInline: themeSpace[1.5],
+    containerType: 'inline-size',
+  },
   headerMobile: {
     paddingTop: 'calc(12px + var(--safe-area-top))',
     paddingInlineStart: 'calc(12px + var(--safe-area-left))',
@@ -302,13 +307,18 @@ const shellStyles = stylex.create({
   /** The wordmark. */
   wordmark: {
     userSelect: 'none',
-    paddingInlineStart: '9px',
-    fontSize: '18px',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: themeSpace[1.5],
+    paddingInlineStart: themeSpace[1],
+    fontSize: '15px',
     fontWeight: themeFontWeight.semibold,
     lineHeight: 1,
     letterSpacing: '-0.03em',
     color: themeColors.reading,
   },
+  macWordmark: { marginLeft: '80px' },
+  wordmarkText: { display: { default: 'inline', '@container (max-width: 255px)': 'none' } },
   /** The header's trailing buttons. */
   headerActions: {
     marginLeft: 'auto',
@@ -319,7 +329,11 @@ const shellStyles = stylex.create({
   },
   /** The navigation rows' column. */
   navColumn: { display: 'flex', flexDirection: 'column', gap: '1px' },
-  navColumnDesktop: { paddingInline: themeSpace[1.5] },
+  navColumnDesktop: {
+    paddingInline: themeSpace[2],
+    gap: themeSpace[0.5],
+    marginBottom: themeSpace[2],
+  },
   navColumnMobile: {
     marginTop: themeSpace[2],
     paddingInlineStart: 'calc(12px + var(--safe-area-left))',
@@ -1234,12 +1248,10 @@ function NavButton({
         {/* The slot is the 16px icon box itself, not a padded frame. On desktop,
             its +15px start and the label's +37px start match the list rows.
             Height stays 20px to keep the row's optical line. */}
-        {/* Icons rest one step quieter than the label so the words lead; they
-            come up to full ink with the hover or the selected fill. */}
         <span
           {...stylex.props(
             shellStyles.navIcon,
-            active ? shellStyles.currentInk : shellStyles.navIconIdle
+            active ? shellStyles.navIconActive : shellStyles.navIconIdle
           )}
         >
           {icon}
@@ -2039,15 +2051,16 @@ export const LoroSidebar = memo(function LoroSidebar({
               {renderWorkspaceControl('bottom')}
               <AuthRecoveryEntrySlot />
             </div>
-          ) : isElectron ? (
-            <span {...stylex.props(shellStyles.flexFill)} />
           ) : (
             <span
-              aria-label="Lody"
-              {...stylex.props(shellStyles.wordmark)}
-              style={{ fontFamily: 'var(--font-wordmark)' }}
+              aria-label="Tars"
+              {...stylex.props(
+                shellStyles.wordmark,
+                isMacOSElectronRenderer() && !isElectronFullscreen && shellStyles.macWordmark
+              )}
             >
-              Lody
+              <img src={tarsIcon} alt="" width={22} height={22} />
+              <span {...stylex.props(shellStyles.wordmarkText)}>Tars</span>
             </span>
           )}
           {!isMobile ? (
@@ -2075,7 +2088,7 @@ export const LoroSidebar = memo(function LoroSidebar({
             active={activeNav === 'home'}
             isMobile={isMobile}
             label={mergedLabels.home}
-            icon={<MynauiEditOne {...stylex.props(shellStyles.glyph16)} />}
+            icon={<MessageSquarePlus {...stylex.props(shellStyles.glyph16)} strokeWidth={1.7} />}
             onClick={onHomeClicked}
             shortcut={newChatBinding}
           />
@@ -2094,7 +2107,7 @@ export const LoroSidebar = memo(function LoroSidebar({
               active={activeNav === 'schedules'}
               isMobile={isMobile}
               label={mergedLabels.schedules}
-              icon={<ListTodo {...stylex.props(shellStyles.glyph16)} strokeWidth={1.5} />}
+              icon={<CalendarClock {...stylex.props(shellStyles.glyph16)} strokeWidth={1.5} />}
               onClick={onSchedulesClicked}
             />
           ) : null}
@@ -2102,7 +2115,7 @@ export const LoroSidebar = memo(function LoroSidebar({
             active={false}
             isMobile={isMobile}
             label={t('common.search', 'Search')}
-            icon={<Search {...stylex.props(shellStyles.glyph16)} strokeWidth={1.5} />}
+            icon={<ScanSearch {...stylex.props(shellStyles.glyph16)} strokeWidth={1.5} />}
             onClick={() => setCommandPaletteOpen(true)}
             shortcut={searchBinding}
           />

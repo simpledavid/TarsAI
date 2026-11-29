@@ -1,3 +1,7 @@
+// Modified for Tars. See NOTICE.
+import tarsPaper from './themes/tars/paper.json?raw';
+import tarsOrbit from './themes/tars/orbit.json?raw';
+import { DEFAULT_VSCODE_THEME_SELECTION } from '../theme-selection-storage';
 import gruvboxMaterialDarkJson from './themes/gruvbox-material/gruvbox-material-dark.json?raw';
 import gruvboxMaterialLightJson from './themes/gruvbox-material/gruvbox-material-light.json?raw';
 import ayuDarkJson from './themes/ayu/ayu-dark-unbordered.json?raw';
@@ -34,10 +38,7 @@ import {
 import type { LodyResolvedVSCodeTheme } from '../vscode-theme-schemas';
 import { deepSeaVesperTheme } from './vesper-deep-sea-palette';
 
-// The app ships exactly two themes: Lody Light (our fork of Vitesse Light Soft,
-// tuned for legible app chrome) and Vesper (dark). Only these are ever applied;
-// the rest of the bundled JSONs stay for reference but are not user-selectable.
-const SELECTABLE_BUNDLED_VSCODE_THEME_IDS = new Set(['lody-light', 'vesper']);
+const SELECTABLE_BUNDLED_VSCODE_THEME_IDS = new Set(Object.values(DEFAULT_VSCODE_THEME_SELECTION));
 
 export const isSelectableBundledVSCodeThemeId = (themeId: string): boolean =>
   SELECTABLE_BUNDLED_VSCODE_THEME_IDS.has(themeId);
@@ -70,6 +71,26 @@ type BundledThemeResolveWarning = {
 };
 
 const BUNDLED_THEME_EXTENSIONS: BundledVSCodeThemeExtension[] = [
+  {
+    extensionId: 'tars.desktop-themes',
+    extensionVersion: '1.0.0',
+    manifest: {
+      name: 'desktop-themes',
+      publisher: 'tars',
+      version: '1.0.0',
+      contributes: { themes: [
+        { label: 'Tars Paper', uiTheme: 'vs', path: './themes/paper.json' },
+        { label: 'Tars Orbit', uiTheme: 'vs-dark', path: './themes/orbit.json' },
+      ] },
+    },
+    files: {
+      'themes/paper.json': tarsPaper,
+      'themes/orbit.json': tarsOrbit,
+      'themes/lody-light.json': lodyLightJson,
+      'themes/vesper.json': vesperThemeJson,
+    },
+    themeIdsByLabel: { 'Tars Paper': 'tars-paper', 'Tars Orbit': 'tars-orbit' },
+  },
   {
     // Lody's own light theme — forked from Vitesse Light Soft and tuned so the
     // derived app chrome (muted text, panels, composer field, borders) has

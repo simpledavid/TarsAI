@@ -1,3 +1,4 @@
+// Modified for Tars. See NOTICE.
 import { ThemeSelectionStorageSchema, type ThemeSelectionStorage } from './vscode-theme-schemas';
 
 export type VSCodeThemeMode = 'light' | 'dark';
@@ -8,8 +9,8 @@ export type VSCodeThemeSelection = {
 };
 
 export const DEFAULT_VSCODE_THEME_SELECTION: VSCodeThemeSelection = {
-  lightThemeId: 'lody-light',
-  darkThemeId: 'vesper',
+  lightThemeId: 'tars-paper',
+  darkThemeId: 'tars-orbit',
 };
 
 export const parseThemeSelectionStorage = (
