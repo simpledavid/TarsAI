@@ -5,6 +5,8 @@
 首版沿用 Lody 的 Electron 桌面端、本地 CLI、ACP 适配器，以及项目、会话、
 文件、代码差异和终端能力。托管后端及私有 Web 应用不包含在公开源码中。
 
+[浅色工作区实机截图](branding/tars-paper-preview.png) · [深色工作区实机截图](branding/tars-orbit-preview.png)
+
 ## 开发
 
 使用 `package.json` 要求的 Node 版本和 pnpm 10.20.0：

@@ -8,6 +8,8 @@ Tars starts with Lody's local Electron app, embedded CLI, ACP agent adapters,
 project/session management, files, diffs and terminal. It is an independent fork.
 The hosted Lody backend and private Web application are not included.
 
+[Light workspace](branding/tars-paper-preview.png) · [Dark workspace](branding/tars-orbit-preview.png)
+
 ## Development
 
 Use the Node range in `package.json` and pnpm 10.20.0.
