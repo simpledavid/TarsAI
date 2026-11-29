@@ -15,7 +15,8 @@ The hosted Lody backend and private Web application are not included.
 Use the Node range in `package.json` and pnpm 10.20.0.
 
 ```sh
-git submodule update --init --recursive
+git clone --recurse-submodules https://github.com/simpledavid/TarsAI.git
+cd TarsAI
 corepack pnpm install --frozen-lockfile
 corepack pnpm start:local
 ```
@@ -56,9 +57,10 @@ Apple Team ID; the default release entitlements remain unchanged.
 ## License and origin
 
 Based on Lody commit `f958e5cd6ac7551a5e2e47b497d44c01caf633c5`.
-The root [Apache-2.0 license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
-are retained. Fork changes and verification are documented in [TARS.md](TARS.md).
-The desktop embeds AGPL-3.0-only Flock WASM. Commercial distributors should
-review the [distribution conditions](COMMERCIAL_USE.md) before shipping.
+Tars licenses its own source code and modifications under [Apache-2.0](LICENSE).
+Third-party components retain their own licenses. See the [third-party notices](THIRD_PARTY_NOTICES.md).
+Fork changes and verification are documented in [TARS.md](TARS.md).
+The desktop embeds AGPL-3.0-only Flock WASM. If you distribute a desktop build,
+review the [distribution conditions](COMMERCIAL_USE.md).
 The native iOS client comes from Innei and the lody-ios contributors. Android
 reuses their protocol runtime. See the [mobile credits and licenses](apps/mobile/README.md#credits-and-origins).
