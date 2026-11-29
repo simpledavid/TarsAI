@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -33,7 +34,7 @@ const project = {
   kind: 'local' as const,
   machineId,
   localProjectId: 'project-1' as LocalProjectId,
-  name: 'Lody',
+  name: 'Tars',
 };
 
 function config(id: string, name: string, targetMachineId = machineId): AgentConfigMeta {
@@ -101,7 +102,7 @@ describe('first task Agent Provider state', () => {
     expect(sessionActions.requestSessionDispatch).not.toHaveBeenCalled();
   });
 
-  it('enters Lody before background Session creation settles', async () => {
+  it('enters Tars before background Session creation settles', async () => {
     const selected = config('selected', 'Claude Code');
     const store = createStore();
     store.set(userAtom, { id: 'user-1', name: 'User', email: 'user@example.com' });
@@ -155,7 +156,7 @@ describe('first task Agent Provider state', () => {
       sessionActions.startSession.mock.invocationCallOrder[0]
     );
     expect(sessionActions.requestSessionDispatch).not.toHaveBeenCalled();
-    expect(container.textContent).toContain('Enter Lody');
+    expect(container.textContent).toContain('Enter Tars');
 
     await act(async () => {
       resolveStart?.({

@@ -27,7 +27,7 @@ renderer bootstrap snapshots retain their existing seven-day lifetime.
 
 ## Diagnostics
 
-Resource links use `lody://` in every channel; startup never replaces an existing
+Tars resource links use `tars://`; startup never replaces an existing
 default handler. Packaged Windows fills an absent handler on first launch. Forward
 legacy cloud routes only to Stable's private alias, never through the common scheme;
 OSS must not exchange cloud credentials. Callback schemes stay channel-specific. Validate session resources before

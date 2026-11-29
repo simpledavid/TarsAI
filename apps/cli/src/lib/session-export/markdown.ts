@@ -1,3 +1,4 @@
+/** Modified for Tars product identity; see TARS.md. */
 import type { MessageContent } from '@lody/shared';
 import { buildSessionLink } from '@lody/shared/session-link';
 import { normalizeSessionLinksForExport } from '@lody/shared/session-link-export';
@@ -103,7 +104,7 @@ export function buildTranscriptMarkdown(args: {
     `# ${args.session.title ?? args.session.sessionId}`,
     '',
     `- Session ID: \`${args.session.sessionId}\``,
-    `- Session: [Open in Lody](${buildSessionLink({ sessionId: args.session.sessionId, workspaceId: args.session.workspaceId })})`,
+    `- Session: [Open in Tars](${buildSessionLink({ sessionId: args.session.sessionId, workspaceId: args.session.workspaceId })})`,
     `- Agent: ${args.session.agent.type}`,
     `- Created At: ${args.session.createdAt}`,
     `- Archived: ${args.session.archived ? 'yes' : 'no'}`,

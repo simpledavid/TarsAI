@@ -1,3 +1,4 @@
+/** Modified for the Tars fork; see TARS.md for origin and scope. */
 import type { InstallationProfile } from '@lody/shared/node/installation-profile'
 import { LODY_PROTOCOLS } from '../../../../packages/shared/src/session-link-schemes.mjs'
 
@@ -17,7 +18,7 @@ export type DesktopProfile = Omit<
 export function getDesktopCallbackProtocol(
   profile: Pick<DesktopProfile, 'desktopProtocol'>
 ): string {
-  return profile.desktopProtocol === LODY_PROTOCOLS.resource
+  return profile.desktopProtocol === LODY_PROTOCOLS.resource || profile.desktopProtocol === 'lody'
     ? LODY_PROTOCOLS.stable
     : profile.desktopProtocol
 }
@@ -47,7 +48,8 @@ export function resolveDesktopProfile(
           desktopAppId: 'ai.lody.desktop.nightly'
         }
       : {}),
-    desktopUserDataName: nightly ? 'Lody Nightly' : null,
+    desktopUserDataName:
+      installation.platform === 'local' ? 'Tars Desktop' : nightly ? 'Lody Nightly' : null,
     desktopIpcNamespace: nightly ? 'lody-nightly' : installation.namespace,
     releaseChannel: channel as DesktopProfile['releaseChannel']
   }

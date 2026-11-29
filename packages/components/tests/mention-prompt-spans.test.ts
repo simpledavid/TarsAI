@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 import { describe, expect, it } from 'vitest';
 import { applyTextRewrites, reanchorMessageTextSpansForTrim } from '@lody/shared';
 import { buildVerbatimMentionRewrites } from '../src/components/mentions/mention-expansion';
@@ -116,7 +117,7 @@ describe('mention-prompt-spans', () => {
       // The agent sees every expansion.
       expect(result.text).toContain(PASTED_BLOB);
       expect(result.text).toContain('use /review [Skill Path](.claude/skills/review/SKILL.md)');
-      expect(result.text).toContain('[@my-run](lody://session/sess-9f2c)');
+      expect(result.text).toContain('[@my-run](tars://session/sess-9f2c)');
 
       // The transcript sees what the user typed, in order, addressing the output.
       expect(result.spans?.map((span) => [span.kind, span.label])).toEqual([

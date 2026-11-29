@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 import React, { act, useState } from 'react';
 import {
@@ -335,13 +336,13 @@ describe('CombinedMentionTextarea mention enablement and activation', () => {
         })
       );
     });
-    expect(saved?.text).toContain('lody://session/other-session');
+    expect(saved?.text).toContain('tars://session/other-session');
     expect(saved?.text).toBe(saved?.text.trim());
     expect(saved?.spans).toEqual([
       expect.objectContaining({ start: 0, kind: 'session', target: 'other-session' }),
     ]);
     expect(saved!.text.slice(saved!.spans![0]!.start, saved!.spans![0]!.end)).toContain(
-      'lody://session/other-session'
+      'tars://session/other-session'
     );
   });
 

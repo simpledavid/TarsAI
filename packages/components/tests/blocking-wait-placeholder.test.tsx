@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 /** @vitest-environment jsdom */
 
 /** @vitest-environment jsdom */
@@ -246,10 +247,10 @@ describe('BlockingWaitPlaceholder', () => {
   it('shows the ways out at once for a failed scan, and clears nothing on its own', () => {
     render(createWorkspaceStore({ scan: 'failed' }));
 
-    expect(text()).toContain("Lody couldn't open this workspace");
+    expect(text()).toContain("Tars couldn't open this workspace");
     expect(text()).toContain(DAMAGED);
     expect(buttonLabels()).toEqual(
-      expect.arrayContaining(['Reload Lody', 'Clear local cache and retry', 'Copy diagnostics'])
+      expect.arrayContaining(['Reload Tars', 'Clear local cache and retry', 'Copy diagnostics'])
     );
     expect(text()).toContain('Clear all local data and sign out');
     // The replica may hold edits that never synced: deleting it is the person's call.
@@ -268,7 +269,7 @@ describe('BlockingWaitPlaceholder', () => {
     root = createRoot(container);
     render(createWorkspaceStore({ scan: 'init-failed', initErrorType: 'TypeError' }));
 
-    expect(text()).toContain("Lody couldn't open this workspace");
+    expect(text()).toContain("Tars couldn't open this workspace");
     expect(text()).toContain(GENERIC);
     expect(text()).not.toContain(DAMAGED);
   });
@@ -310,13 +311,13 @@ describe('BlockingWaitPlaceholder', () => {
       vi.advanceTimersByTime(RECOVERY_DELAY_MS);
     });
 
-    expect(text()).toContain('Lody is taking too long to open');
+    expect(text()).toContain('Tars is taking too long to open');
     expect(text()).toContain(GENERIC);
-    expect(buttonLabels()).toContain('Reload Lody');
+    expect(buttonLabels()).toContain('Reload Tars');
     expect(container.querySelector('[data-lody-boot-shell]')).toBeNull();
     expect(shell?.hasAttribute('inert')).toBe(true);
     expect(shell?.querySelector('[role="status"]')).toBeNull();
-    click('Reload Lody');
+    click('Reload Tars');
     expect(app.reloads).toBe(1);
   });
 
@@ -341,7 +342,7 @@ describe('BlockingWaitPlaceholder', () => {
     });
     renderNode(store, wait('workspace_access_loading'), null);
 
-    expect(text()).toContain('Lody is taking too long to open');
+    expect(text()).toContain('Tars is taking too long to open');
   });
 
   it('says so when the last clear could not delete everything, and that retrying restarts', async () => {
@@ -352,7 +353,7 @@ describe('BlockingWaitPlaceholder', () => {
     render(createWorkspaceStore({ scan: 'failed' }));
 
     expect(text()).toContain("The last cache clear couldn't remove everything.");
-    expect(text()).toContain('Clearing again restarts Lody');
+    expect(text()).toContain('Clearing again restarts Tars');
   });
 });
 
@@ -465,11 +466,11 @@ describe('RouteMessage', () => {
       null
     );
 
-    click('Reload Lody');
+    click('Reload Tars');
     expect(app.reloads).toBe(1);
 
     click('More ways to recover');
-    expect(text()).toContain("Lody couldn't open");
+    expect(text()).toContain("Tars couldn't open");
     expect(buttonLabels()).toContain('Clear local cache and retry');
   });
 
@@ -509,7 +510,7 @@ describe('StuckConnectionBannerContainer', () => {
 
     click('Recover…');
     expect(buttonLabels()).toEqual(
-      expect.arrayContaining(['Reload Lody', 'Clear local cache and retry', 'Copy diagnostics'])
+      expect.arrayContaining(['Reload Tars', 'Clear local cache and retry', 'Copy diagnostics'])
     );
     // The full reset replaces the credential, which a cache clear keeps.
     expect(text()).toContain('Clear all local data and sign out');

@@ -1,3 +1,4 @@
+/** Modified for Tars data isolation; see TARS.md. */
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -24,7 +25,7 @@ describe('desktop local reset request path', () => {
     expect(cloud).not.toBe(local);
     expect(path.basename(cloud)).toBe('desktop-local-reset.json');
     expect(cloud).toContain(`${path.sep}.lody${path.sep}`);
-    expect(local).toContain(`${path.sep}.lody-oss${path.sep}`);
+    expect(local).toContain(`${path.sep}.tars${path.sep}`);
   });
 });
 

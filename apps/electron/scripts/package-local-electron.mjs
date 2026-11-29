@@ -1,13 +1,10 @@
+/** Modified for the Tars fork; see TARS.md for origin and scope. */
 import { spawn, spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  isMacPackaging,
-  resolvePackagedSparkleFeedUrl,
-  resolveSparkleRebuildArch
-} from './sparkle-packaging.mjs'
+import { isMacPackaging, resolveSparkleRebuildArch } from './sparkle-packaging.mjs'
 
 const electronDir = fileURLToPath(new URL('../', import.meta.url))
 const baseConfigPath = path.join(electronDir, 'electron-builder.yml')
@@ -110,25 +107,9 @@ assertPublishPolicyIsExplicit(electronBuilderArguments)
 
 const generatedConfigDirectory = mkdtempSync(path.join(tmpdir(), 'lody-oss-electron-builder-'))
 const generatedConfigPath = path.join(generatedConfigDirectory, 'electron-builder.json')
-const configuredSparkleFeedUrl = process.env.SPARKLE_APPCAST_URL
-const sparkleFeedUrl = resolvePackagedSparkleFeedUrl({
-  configuredAppcastUrl: configuredSparkleFeedUrl
-})
-const localSparkleFeed = Boolean(configuredSparkleFeedUrl?.trim())
 const generatedConfig = {
   extends: baseConfigPath,
-  extraMetadata: { version },
-  mac: {
-    extendInfo: {
-      SUFeedURL: sparkleFeedUrl,
-      ...(localSparkleFeed
-        ? {
-            SUScheduledCheckInterval: 1,
-            NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
-          }
-        : {})
-    }
-  }
+  extraMetadata: { version }
 }
 writeFileSync(generatedConfigPath, `${JSON.stringify(generatedConfig, null, 2)}\n`, 'utf8')
 
@@ -139,7 +120,7 @@ function cleanupGeneratedConfig() {
   rmSync(generatedConfigDirectory, { recursive: true, force: true })
 }
 
-console.log(`[package-electron] packaging Lody OSS ${version}`)
+console.log(`[package-electron] packaging Tars ${version}`)
 
 const runner = resolveRunner()
 

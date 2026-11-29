@@ -1,3 +1,4 @@
+/** Modified for the Tars fork; see TARS.md for origin and scope. */
 const os = require('node:os');
 const path = require('node:path');
 
@@ -13,12 +14,12 @@ const CLOUD_PROFILE = Object.freeze({
 
 const LOCAL_PROFILE = Object.freeze({
   platform: 'local',
-  namespace: 'lody-oss',
-  dataDirectoryName: '.lody-oss',
-  desktopProtocol: 'lody-oss',
-  desktopProductName: 'Lody OSS',
-  desktopAppId: 'dev.loro.lody.oss',
-  localCliHostPort: 17789,
+  namespace: 'tars',
+  dataDirectoryName: '.tars',
+  desktopProtocol: 'tars-local',
+  desktopProductName: 'Tars',
+  desktopAppId: 'dev.simpledavid.tars.desktop',
+  localCliHostPort: 17889,
 });
 
 function resolvePlatformKind(raw) {

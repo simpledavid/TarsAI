@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 import { installAttachmentWorkspaceAccess } from '../src/lib/attachment-workspace-access';
 import * as electronIpc from '../src/lib/electron-ipc-client';
 import { acceptSessionUserTurn } from '../src/lib/session-send-admission';
@@ -447,7 +448,7 @@ it('retains a failed same-machine image without attempting cloud fallback', asyn
   expect(f.turns()).toEqual([]);
   // The row tells the sender which step failed and what to do, with the host's reason.
   expect(held.error).toBe(
-    "Lody on this computer couldn't prepare this attachment (Local handoff failed). Make sure the local agent is running and up to date, then continue sending."
+    "Tars on this computer couldn't prepare this attachment (Local handoff failed). Make sure the local agent is running and up to date, then continue sending."
   );
   expect(held.attachments[0]?.error).toBe(held.error);
   expect(await held.attachments[0]?.source?.text()).toBe('image.png');

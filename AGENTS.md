@@ -1,5 +1,10 @@
 # Repository rules
 
+This Tars fork uses [TARS.md](TARS.md) for scope and verification.
+Local builds use Tars identity, isolated state, and `tars://` resource links;
+upstream cloud/mobile documentation is retained as reference, not a shipped service.
+Do not push to the Lody upstream or replace the earlier Swift Tars repository.
+
 `CLAUDE.md` is a symlink to this file. Edit `AGENTS.md` only.
 
 ## Where to read

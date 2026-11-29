@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 import { act, createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -66,8 +67,8 @@ afterEach(() => {
 
 describe('ChatFailedDetailDialog', () => {
   it.each([
-    ['sessionCancelFailed', 'Stop request failed', 'Lody will keep trying to end the task.'],
-    ['sessionStopTimedOut', 'Stopping took too long', 'Lody is trying to force it to end.'],
+    ['sessionCancelFailed', 'Stop request failed', 'Tars will keep trying to end the task.'],
+    ['sessionStopTimedOut', 'Stopping took too long', 'Tars is trying to force it to end.'],
     ['sessionTerminationFailed', 'Could not stop the task', 'The task may still be running'],
   ])('keeps %s visible with its raw error and recovery guidance', (source, title, guidance) => {
     act(() => {

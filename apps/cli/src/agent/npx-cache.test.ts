@@ -1,3 +1,4 @@
+/** Modified for Tars product identity; see TARS.md. */
 import { homedir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -701,9 +702,9 @@ describe('withLodyNpmCacheForNpx', () => {
 });
 
 describe('npm cache isolation helpers', () => {
-  it('recognizes only the Lody npm cache path', () => {
-    expect(isLodyNpmCacheDir('/Users/u/.lody-oss/npm-cache', '/Users/u')).toBe(true);
-    expect(isLodyNpmCacheDir('/Users/u/.lody-oss/npm-cache/', '/Users/u')).toBe(true);
+  it('recognizes only the Tars npm cache path', () => {
+    expect(isLodyNpmCacheDir('/Users/u/.tars/npm-cache', '/Users/u')).toBe(true);
+    expect(isLodyNpmCacheDir('/Users/u/.tars/npm-cache/', '/Users/u')).toBe(true);
     expect(isLodyNpmCacheDir('/Users/u/.lody/npm-cache', '/Users/u')).toBe(false);
     expect(isLodyNpmCacheDir('/Users/u/.npm', '/Users/u')).toBe(false);
     expect(isLodyNpmCacheDir(undefined, '/Users/u')).toBe(false);
@@ -712,7 +713,7 @@ describe('npm cache isolation helpers', () => {
   it('recognizes the cloud installation cache only in cloud mode', () => {
     process.env.LODY_PLATFORM = 'cloud';
     expect(isLodyNpmCacheDir('/Users/u/.lody/npm-cache', '/Users/u')).toBe(true);
-    expect(isLodyNpmCacheDir('/Users/u/.lody-oss/npm-cache', '/Users/u')).toBe(false);
+    expect(isLodyNpmCacheDir('/Users/u/.tars/npm-cache', '/Users/u')).toBe(false);
   });
 });
 
@@ -738,7 +739,7 @@ describe('isLikelyNpmCacheCorruption', () => {
   it('recognizes the isolated OSS installation cache path', () => {
     expect(
       isLikelyNpmCacheCorruption(
-        'npm ERR! EACCES: permission denied, rename /Users/u/.lody-oss/npm-cache/_cacache/tmp'
+        'npm ERR! EACCES: permission denied, rename /Users/u/.tars/npm-cache/_cacache/tmp'
       )
     ).toBe(true);
   });
@@ -771,8 +772,8 @@ describe('purgeBrokenNpxCache', () => {
 });
 
 describe('purgeLodyNpmCache', () => {
-  it('purges only Lody-owned _npx and _cacache dirs', () => {
-    const cache = '/Users/u/.lody-oss/npm-cache';
+  it('purges only Tars-owned _npx and _cacache dirs', () => {
+    const cache = '/Users/u/.tars/npm-cache';
     const npx = join(cache, '_npx');
     const cacache = join(cache, '_cacache');
     const userNpm = '/Users/u/.npm';

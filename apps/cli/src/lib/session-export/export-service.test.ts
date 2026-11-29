@@ -1,3 +1,4 @@
+/** Modified for Tars product identity; see TARS.md. */
 import { ScheduleRepository } from '@lody/shared/schedule-repository';
 import { LoroRepo } from 'loro-repo';
 import { uploadEncryptedAttachment } from '@lody/shared';
@@ -208,8 +209,8 @@ describe('session export formatters', () => {
     });
 
     expect(markdown).toContain('# Exporter');
-    expect(markdown).toContain('[Open in Lody](lody://session/session-1?workspace=workspace-1)');
-    expect(markdown).toContain('[Old](lody://session/child?workspace=workspace-1)');
+    expect(markdown).toContain('[Open in Tars](tars://session/session-1?workspace=workspace-1)');
+    expect(markdown).toContain('[Old](tars://session/child?workspace=workspace-1)');
     expect(markdown).toContain('#### Thought');
     expect(markdown).toContain('Need to keep this independent.');
     expect(markdown).toContain('![diagram.png](artifacts/attachments/files/img-1.png)');

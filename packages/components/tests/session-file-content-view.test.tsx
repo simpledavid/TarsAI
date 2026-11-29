@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 import { act, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -769,14 +770,14 @@ describe('SessionFileContentView', () => {
   it.each([true, false])(
     'opens exact Markdown session links with fileProvider=%s',
     async (withProvider) => {
-      const uri = 'lody://session/preview-target?workspace=preview-workspace';
-      const actionUri = 'lody://settings/agents?machine=mac-1&create=codex';
-      const scheduleUri = 'lody://schedules?create=1';
+      const uri = 'tars://session/preview-target?workspace=preview-workspace';
+      const actionUri = 'tars://settings/agents?machine=mac-1&create=codex';
+      const scheduleUri = 'tars://schedules?create=1';
       const previewSession = {
         ...session,
         project: { kind: 'github', repoFullName: 'example/preview', branch: 'main' },
       } satisfies SessionMeta;
-      const markdown = `[Target](${uri})\n\n[Legacy](session://legacy-target)\n\n[Configure Codex](${actionUri})\n\n[New Schedule](${scheduleUri})\n\n[Blocked](lody://settings/agents?create=custom&command=sh)\n\n[Guide](./guide.md)\n\n[Website](https://example.com/guide)`;
+      const markdown = `[Target](${uri})\n\n[Legacy](session://legacy-target)\n\n[Configure Codex](${actionUri})\n\n[New Schedule](${scheduleUri})\n\n[Blocked](tars://settings/agents?create=custom&command=sh)\n\n[Guide](./guide.md)\n\n[Website](https://example.com/guide)`;
       const provider = createFakeSessionFileProvider({
         files: [{ path: 'README.md', kind: 'text', sourceState: 'live-readonly' }],
         snapshots: { 'README.md': { kind: 'text', text: markdown } },
@@ -827,11 +828,11 @@ describe('SessionFileContentView', () => {
         await act(async () => target!.click());
         expect(destinations).toEqual([uri]);
         await act(async () => legacy!.click());
-        expect(destinations).toEqual([uri, 'lody://session/legacy-target']);
+        expect(destinations).toEqual([uri, 'tars://session/legacy-target']);
         await act(async () => action!.click());
-        expect(destinations).toEqual([uri, 'lody://session/legacy-target', actionUri]);
+        expect(destinations).toEqual([uri, 'tars://session/legacy-target', actionUri]);
         await act(async () => schedule!.click());
-        expect(destinations).toEqual([uri, 'lody://session/legacy-target', actionUri, scheduleUri]);
+        expect(destinations).toEqual([uri, 'tars://session/legacy-target', actionUri, scheduleUri]);
 
         const guide = [...view.querySelectorAll('button')].find(
           (button) => button.textContent === 'Guide'
@@ -839,7 +840,7 @@ describe('SessionFileContentView', () => {
         expect(guide).toBeDefined();
         await act(async () => guide!.click());
         expect(vi.mocked(writeTextToClipboard).mock.lastCall?.[0]).toBe('./guide.md');
-        expect(destinations).toEqual([uri, 'lody://session/legacy-target', actionUri, scheduleUri]);
+        expect(destinations).toEqual([uri, 'tars://session/legacy-target', actionUri, scheduleUri]);
         expect(
           view.querySelector('a[href="https://example.com/guide"]')?.getAttribute('target')
         ).toBe('_blank');
@@ -863,7 +864,7 @@ describe('SessionFileContentView', () => {
           inertLegacy!.click();
           inertAction!.click();
         });
-        expect(destinations).toEqual([uri, 'lody://session/legacy-target', actionUri, scheduleUri]);
+        expect(destinations).toEqual([uri, 'tars://session/legacy-target', actionUri, scheduleUri]);
       } finally {
         window.removeEventListener(SESSION_DEEP_LINK_EVENT, onDeepLink);
       }

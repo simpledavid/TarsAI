@@ -1,3 +1,4 @@
+/** Modified for the Tars fork; see TARS.md for origin and scope. */
 import { expect, type Locator, type Page } from '@playwright/test';
 import type { WorkSessionFixture } from '../fixtures/work-session-fixture.js';
 
@@ -84,7 +85,7 @@ export class ProjectLifecyclePage {
     await expect(dialog).toBeVisible();
     await expect(
       dialog.getByText(
-        /^(Lody never deletes the original project folder or its files\.|Lody 永远不会删除原项目目录或其中的文件。)$/u
+        /^(Tars never deletes the original project folder or its files\.|Tars 永远不会删除原项目目录或其中的文件。)$/u
       )
     ).toBeVisible();
     const originalPath = this.requireRegisteredProject().rootPath;

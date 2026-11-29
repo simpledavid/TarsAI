@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 import { beforeEach, describe, expect, it } from 'vitest';
 import { applyTextRewrites, type SessionMeta } from '@lody/shared';
 
@@ -117,7 +118,7 @@ describe('buildSessionMentionRewrites', () => {
         items: [{ sessionId: 'ses_7f3ac91b', title: 'Fix CI' }],
       })
     ).text;
-    expect(result).toBe('look at [@Fix CI](lody://session/ses_7f3ac91b?workspace=ws_1) please');
+    expect(result).toBe('look at [@Fix CI](tars://session/ses_7f3ac91b?workspace=ws_1) please');
   });
 
   it('keeps the slug as the span label so the transcript can show it back', () => {
@@ -173,7 +174,7 @@ describe('hydration records the kind', () => {
       new Map([['fix-ci', 'ses_7f3ac91b']])
     );
     expect(applyTextRewrites(text, buildSessionMentionRewrites(text, mentions)).text).toBe(
-      'see [@fix-ci](lody://session/ses_7f3ac91b) now'
+      'see [@fix-ci](tars://session/ses_7f3ac91b) now'
     );
   });
 });

@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 import { act } from 'react';
 import { indexedDB, IDBObjectStore } from 'fake-indexeddb';
@@ -156,7 +157,7 @@ describe('StorageFullGuard', () => {
       'Could not check disk space'
     );
     expect(dialog()).not.toBeNull();
-    await act(async () => button('Quit Lody')!.click());
+    await act(async () => button('Quit Tars')!.click());
     expect(bridge.quits).toBe(1);
   });
 

@@ -1,3 +1,4 @@
+/** Modified for the Tars fork; see TARS.md for origin and scope. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -51,7 +52,7 @@ const sessionLinks = loadTypeScript(
 );
 
 test('common legacy routes reach Stable without loops while chat/new stays in the default app', () => {
-  for (const protocol of ['lody-oss', 'ai.lody.nightly']) {
+  for (const protocol of ['tars-local', 'ai.lody.nightly']) {
     const receiver = loadMain('deep-link-url', {
       './platform': { desktopInstallationProfile: { desktopProtocol: protocol } },
       './desktop-channel': { getDesktopCallbackProtocol },
@@ -69,7 +70,7 @@ test('common legacy routes reach Stable without loops while chat/new stays in th
       'machine/connect?requestId=synthetic',
       'auth/callback#token=synthetic',
     ]) {
-      const raw = `lody://${route}`;
+      const raw = `tars://${route}`;
       const forwarded = receiver.resolveDesktopDeepLink(receiver.parseDeepLinkArg(raw));
       assert.equal(forwarded.kind, 'forward');
       assert.equal(forwarded.url, `ai.lody.stable://${route}`);
@@ -77,13 +78,13 @@ test('common legacy routes reach Stable without loops while chat/new stays in th
       assert.equal(consumed.kind, 'local');
       assert.equal(consumed.url, route.startsWith('auth/') ? forwarded.url : raw);
     }
-    const imported = 'lody://provider/import?v=1&data=synthetic';
+    const imported = 'tars://provider/import?v=1&data=synthetic';
     assert.equal(receiver.resolveDesktopDeepLink(imported).kind, 'local');
     assert.equal(receiver.resolveDesktopDeepLink(imported).url, imported);
-    const chat = 'lody://chat/new?machine=m&project=p';
+    const chat = 'tars://chat/new?machine=m&project=p';
     assert.equal(receiver.resolveDesktopDeepLink(chat).url, chat);
     assert.equal(receiver.resolveDesktopDeepLink(chat).kind, 'local');
-    assert.equal(receiver.resolveDesktopDeepLink('lody://unknown/action').kind, 'unsupported');
+    assert.equal(receiver.resolveDesktopDeepLink('tars://unknown/action').kind, 'unsupported');
   }
 });
 
@@ -92,7 +93,7 @@ test('native handoff opens only the private alias and reports unavailable handle
     const opened = [];
     const errors = [];
     const jobs = [];
-    const profile = { desktopProtocol: 'lody-oss' };
+    const profile = { desktopProtocol: 'tars-local' };
     const routes = loadMain('deep-link-url', {
       './platform': { desktopInstallationProfile: profile },
       './desktop-channel': { getDesktopCallbackProtocol },
@@ -134,7 +135,7 @@ test('native handoff opens only the private alias and reports unavailable handle
       './window': {},
       './auth-debug': { logAuthDebug: () => {}, describeDeepLinkForAuthDebug: () => ({}) },
     });
-    receiver.handleDeepLink('lody://auth/callback#token=synthetic-secret');
+    receiver.handleDeepLink('tars://auth/callback#token=synthetic-secret');
     await Promise.all(jobs);
     assert.deepEqual(
       opened,
@@ -147,7 +148,7 @@ test('native handoff opens only the private alias and reports unavailable handle
 
 test('Windows first launch registers an unhandled scheme and preserves any existing default', async () => {
   for (const existing of [undefined, 'Stable.exe', 'Nightly.exe', 'Unrelated.exe']) {
-    const handlers = new Map(existing ? [['lody', existing]] : []);
+    const handlers = new Map(existing ? [['tars', existing]] : []);
     const ready = Promise.resolve();
     const app = {
       isPackaged: true,
@@ -178,25 +179,25 @@ test('Windows first launch registers an unhandled scheme and preserves any exist
     );
     receiver.registerLodyProtocolClient({ protocol: 'ai.lody.stable', log: () => {} });
     await ready;
-    assert.equal(handlers.get('lody'), existing ?? 'Current.exe');
+    assert.equal(handlers.get('tars'), existing ?? 'Current.exe');
     assert.equal(handlers.get('ai.lody.stable'), 'Current.exe');
   }
 });
 
-for (const protocol of ['lody', 'lody-oss', 'ai.lody.nightly']) {
+for (const protocol of ['lody', 'tars-local', 'ai.lody.nightly']) {
   test(`${protocol} accepts common launch resources but not another installation's callbacks`, () => {
     const receiver = loadMain('deep-link-url', {
       './platform': { desktopInstallationProfile: { desktopProtocol: protocol } },
       './desktop-channel': { getDesktopCallbackProtocol },
       '@lody/shared/session-link': sessionLinks,
     });
-    const link = 'lody://session/Synthetic_A?workspace=workspace_1';
+    const link = 'tars://session/Synthetic_A?workspace=workspace_1';
     const quote = String.fromCharCode(34);
     assert.equal(receiver.extractDeepLinkFromArgv(['app', quote + link + quote]), link);
     assert.equal(receiver.parseDeepLinkArg('session://Synthetic_A'), null);
     const callback = `${getDesktopCallbackProtocol({ desktopProtocol: protocol })}://auth/callback#token=synthetic`;
     assert.equal(receiver.parseDeepLinkArg(callback), callback);
-    const legacy = 'lody://auth/callback#token=synthetic';
+    const legacy = 'tars://auth/callback#token=synthetic';
     assert.equal(receiver.parseDeepLinkArg(legacy), legacy);
     assert.equal(
       receiver.resolveDesktopDeepLink(legacy).kind,
@@ -209,7 +210,7 @@ for (const protocol of ['lody', 'lody-oss', 'ai.lody.nightly']) {
     const schemes = new Set(config.flatMap((entry) => entry.schemes));
     assert.deepEqual(
       schemes,
-      new Set(['lody', protocol, getDesktopCallbackProtocol({ desktopProtocol: protocol })])
+      new Set(['tars', protocol, getDesktopCallbackProtocol({ desktopProtocol: protocol })])
     );
     assert.deepEqual(withDesktopResourceProtocols(config), config);
   });
@@ -220,7 +221,7 @@ test('AppImage launch preserves the common default, while explicit selection cha
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const iconPath = join(directory, 'synthetic-icon.png');
   writeFileSync(iconPath, 'synthetic');
-  const handlers = new Map([['lody', 'previous.desktop']]);
+  const handlers = new Map([['tars', 'previous.desktop']]);
   const commands = [];
   const app = {
     isPackaged: true,
@@ -255,20 +256,20 @@ test('AppImage launch preserves the common default, while explicit selection cha
     }
   );
   receiver.registerLodyProtocolClient({
-    protocol: 'lody-oss',
+    protocol: 'tars-local',
     productName: 'Synthetic',
     desktopFileName: 'synthetic.desktop',
     iconPath,
     log: () => {},
   });
   await Promise.all(commands);
-  assert.equal(handlers.get('lody'), 'previous.desktop');
-  assert.equal(handlers.get('lody-oss'), 'synthetic.desktop');
+  assert.equal(handlers.get('tars'), 'previous.desktop');
+  assert.equal(handlers.get('tars-local'), 'synthetic.desktop');
   const desktop = readFileSync(join(directory, 'applications/synthetic.desktop'), 'utf8');
-  assert.match(desktop, /MimeType=x-scheme-handler\/lody-oss;x-scheme-handler\/lody;/);
+  assert.match(desktop, /MimeType=x-scheme-handler\/tars-local;x-scheme-handler\/tars;/);
   assert.equal(receiver.isDefaultLodyProtocolClient(), false);
   receiver.setDefaultLodyProtocolClient();
   await Promise.all(commands);
   assert.equal(receiver.isDefaultLodyProtocolClient(), true);
-  assert.equal(handlers.get('lody-oss'), 'synthetic.desktop');
+  assert.equal(handlers.get('tars-local'), 'synthetic.desktop');
 });

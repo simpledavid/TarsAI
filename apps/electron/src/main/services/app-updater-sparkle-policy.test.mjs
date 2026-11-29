@@ -1,3 +1,5 @@
+/** Modified for Tars local packaging policy; see TARS.md. */
+import { parse } from 'yaml'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFile } from 'node:fs/promises'
@@ -87,23 +89,15 @@ void test('resolves the GitHub Releases appcast and ignores blank overrides', ()
   )
 })
 
-void test('electron-builder SUFeedURL matches the runtime Sparkle appcast', async () => {
-  const yml = await readFile(new URL('../../../electron-builder.yml', import.meta.url), 'utf8')
-  const packaging = await readFile(
-    new URL('../../../scripts/sparkle-packaging.mjs', import.meta.url),
-    'utf8'
+void test('Tars local packaging has no update feed or publishing destination', async () => {
+  const config = parse(
+    await readFile(new URL('../../../electron-builder.yml', import.meta.url), 'utf8')
   )
-  assert.equal(
-    yml.includes(`SUFeedURL: ${DEFAULT_SPARKLE_APPCAST_URL}`),
-    true,
-    'electron-builder.yml SUFeedURL must match DEFAULT_SPARKLE_APPCAST_URL'
-  )
-  assert.equal(
-    packaging.includes(`'${DEFAULT_SPARKLE_APPCAST_URL}'`),
-    true,
-    'sparkle-packaging.mjs must keep the same appcast URL'
-  )
-  assert.equal(yml.includes('SUPublicEDKey: SPARKLE_ED_PUBLIC_KEY_PLACEHOLDER'), true)
+  assert.equal(config.publish, null)
+  assert.equal(config.mac.notarize, false)
+  assert.equal(config.mac.extendInfo.SUFeedURL, undefined)
+  assert.equal(config.mac.extendInfo.SUPublicEDKey, undefined)
+  assert.equal(shouldConstructUpdaterEnabled({ localPlatform: true, forceEnable: false }), false)
 })
 
 void test('prefers the unpacked native addon next to the resolved package', () => {

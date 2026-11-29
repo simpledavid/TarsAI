@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 
 import { developerModeEnabledAtom, lodyAgentBetaEnabledAtom } from '@/atoms/settings';
@@ -744,7 +745,7 @@ describe('AgentConfigDialog', () => {
       expect.stringContaining('Bub'),
       expect.stringContaining('Dimcode'),
     ]);
-    expect(getOptionButtons().some((option) => option.textContent?.includes('Lody Agent'))).toBe(
+    expect(getOptionButtons().some((option) => option.textContent?.includes('Tars Agent'))).toBe(
       false
     );
     expect(
@@ -812,7 +813,7 @@ describe('AgentConfigDialog', () => {
 
     await renderDialog(mode, createMachine('Old daemon'));
     expect(toggle().disabled).toBe(true);
-    expect(document.body.textContent).toContain('Update Lody on this machine');
+    expect(document.body.textContent).toContain('Update Tars on this machine');
 
     await renderDialog(
       mode,
@@ -879,14 +880,14 @@ describe('AgentConfigDialog', () => {
     });
   });
 
-  it('leaves Lody Agent to its own settings page even while its beta is on', async () => {
+  it('leaves Tars Agent to its own settings page even while its beta is on', async () => {
     store.set(developerModeEnabledAtom, true);
     store.set(lodyAgentBetaEnabledAtom, true);
     await renderDialog(
       { kind: 'create' },
       createMachine('Workstation', { providerSetup: PROVIDER_SETUP_PROTOCOL_VERSION })
     );
-    expect(getOptionButtons().some((option) => option.textContent?.includes('Lody Agent'))).toBe(
+    expect(getOptionButtons().some((option) => option.textContent?.includes('Tars Agent'))).toBe(
       false
     );
     expect(
@@ -932,11 +933,11 @@ describe('AgentConfigDialog', () => {
     ).toBeNull();
   });
 
-  it('queues Lody Agent creation and requires provider setup support', async () => {
+  it('queues Tars Agent creation and requires provider setup support', async () => {
     const onSubmit = vi.fn(async () => {});
     const mode: AgentConfigDialogMode = {
       kind: 'create',
-      initialForm: { agentType: 'sorbet', cliType: 'builtin', name: 'Lody Agent' },
+      initialForm: { agentType: 'sorbet', cliType: 'builtin', name: 'Tars Agent' },
     };
     await renderDialog(mode, createMachine('Legacy workstation'), onSubmit);
     expect(getPrimaryAction('Create').disabled).toBe(true);
@@ -1539,7 +1540,7 @@ describe('AgentConfigDialog', () => {
     );
 
     expect(document.body.textContent).toContain(
-      'Lody will download and verify it in the background after you add this provider.'
+      'Tars will download and verify it in the background after you add this provider.'
     );
     const createButton = Array.from(document.body.querySelectorAll('button')).find(
       (button) => button.textContent?.trim() === 'Create'

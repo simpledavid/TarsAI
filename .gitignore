@@ -162,3 +162,7 @@ apps/electron/resources/roost/
 
 # Explicit local test output is outside the packaged Electron app directory.
 /.test-build/
+
+# Disposable Tars development state
+/.tars-dev-data/
+/.tars-smoke-data/

@@ -1,3 +1,4 @@
+/** Modified for Tars product identity; see TARS.md. */
 import { mkdtemp, rm, readFile, stat, utimes, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -285,7 +286,7 @@ describe('session file blob store', () => {
     const old = new Date(1_000);
     const backfilledPath = join(
       homeDir,
-      '.lody-oss',
+      '.tars',
       'session-files',
       '_backfilled',
       'ws',

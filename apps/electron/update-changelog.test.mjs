@@ -1,3 +1,4 @@
+/** Modified for Tars: cloud release tests use the cloud packaging configuration. */
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -32,7 +33,7 @@ void test('the effective Nightly builder config registers only Nightly and prese
     }
   })
   const config = createElectronBuilderConfig({
-    baseConfigPath: path.join(repoRoot, 'apps/electron/electron-builder.yml'),
+    baseConfigPath: path.join(repoRoot, 'apps/electron/electron-builder.cloud.yml'),
     repoRoot,
     version: profile.version,
     releaseProfile: profile,
@@ -73,7 +74,7 @@ void test('the effective Nightly builder config registers only Nightly and prese
   }
 
   const arm64Config = createElectronBuilderConfig({
-    baseConfigPath: path.join(repoRoot, 'apps/electron/electron-builder.yml'),
+    baseConfigPath: path.join(repoRoot, 'apps/electron/electron-builder.cloud.yml'),
     repoRoot,
     version: profile.version,
     releaseProfile: profile,

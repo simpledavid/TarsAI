@@ -1,3 +1,4 @@
+/** Modified for Tars product identity; see TARS.md. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   LocalProjectControlRequest,
@@ -135,7 +136,7 @@ describe('buildOpenLocalProjectDeepLink', () => {
         workspaceSlug: 'acme',
       })
     ).toBe(
-      `lody-oss://chat/new?machine=${MACHINE_ID}&project=${LOCAL_PROJECT_ID}&workspaceSlug=acme`
+      `tars-local://chat/new?machine=${MACHINE_ID}&project=${LOCAL_PROJECT_ID}&workspaceSlug=acme`
     );
   });
 
@@ -146,7 +147,7 @@ describe('buildOpenLocalProjectDeepLink', () => {
         localProjectId: LOCAL_PROJECT_ID,
         workspaceSlug: null,
       })
-    ).toBe(`lody-oss://chat/new?machine=${MACHINE_ID}&project=${LOCAL_PROJECT_ID}`);
+    ).toBe(`tars-local://chat/new?machine=${MACHINE_ID}&project=${LOCAL_PROJECT_ID}`);
   });
 
   it('uses the official desktop protocol in cloud mode', () => {

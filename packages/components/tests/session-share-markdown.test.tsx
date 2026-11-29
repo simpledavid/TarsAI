@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -415,7 +416,7 @@ describe('Markdown session links', () => {
     ['https://app.example/acme/sessions/root?tab=session%3Achild', 'child'],
     ['https://app.example/acme/sessions/root?tab=files', 'root'],
     ['https://app.example/acme/sessions/target', 'target', 'bare'],
-  ])('opens a trusted current-workspace URL inside Lody: %s', async (url, target, format) => {
+  ])('opens a trusted current-workspace URL inside Tars: %s', async (url, target, format) => {
     vi.stubEnv('VITE_SITE_URL', 'https://app.example');
     const store = createStore();
     store.set(currentWorkspaceSlugAtom, 'acme');
@@ -440,7 +441,7 @@ describe('Markdown session links', () => {
         link.dispatchEvent(click);
       });
       expect(click.defaultPrevented).toBe(true);
-      expect(opened).toEqual([`lody://session/${target}?workspace=ws_1`]);
+      expect(opened).toEqual([`tars://session/${target}?workspace=ws_1`]);
     } finally {
       vi.unstubAllEnvs();
     }
@@ -505,14 +506,14 @@ describe('Markdown session links', () => {
   });
 
   it.each([
-    [legacyText, 'lody://session/1ed6ba53-93bc-46d5-91e3-bb693cb0e729'],
+    [legacyText, 'tars://session/1ed6ba53-93bc-46d5-91e3-bb693cb0e729'],
     ...['ws_1', 'ws_2'].map((workspace) => {
-      const url = `lody://session/1ed6ba53-93bc-46d5-91e3-bb693cb0e729?workspace=${workspace}`;
+      const url = `tars://session/1ed6ba53-93bc-46d5-91e3-bb693cb0e729?workspace=${workspace}`;
       return [`See [@Independent review](${url}).`, url];
     }),
     [
-      'See [@Independent review](lody://session/root?workspace=ws_1&tab=child).',
-      'lody://session/child?workspace=ws_1',
+      'See [@Independent review](tars://session/root?workspace=ws_1&tab=child).',
+      'tars://session/child?workspace=ws_1',
     ],
   ])('dispatches the exact target to the deep-link router: %s', async (text, url) => {
     await act(async () =>
@@ -550,7 +551,7 @@ describe('Markdown session links', () => {
 
   it.each([
     legacyText,
-    'See [@Independent review](lody://session/1ed6ba53-93bc-46d5-91e3-bb693cb0e729?workspace=ws_1).',
+    'See [@Independent review](tars://session/1ed6ba53-93bc-46d5-91e3-bb693cb0e729?workspace=ws_1).',
   ])('stays an inert chip on a read-only share: %s', async (text) => {
     await act(async () =>
       root.render(
@@ -570,7 +571,7 @@ describe('Markdown session links', () => {
     expect(container.querySelector('[data-session-link]')?.textContent).toBe('Independent review');
   });
 
-  const mentionLink = '[@Review](lody://session/ses_target?workspace=ws_1)';
+  const mentionLink = '[@Review](tars://session/ses_target?workspace=ws_1)';
   const mentionSpan = (target = 'ses_target') => ({
     start: 4,
     end: 4 + mentionLink.length,
@@ -593,13 +594,13 @@ describe('Markdown session links', () => {
     const chip = container.querySelector<HTMLElement>('[data-session-link="ses_target"]')!;
     expect(chip.getAttribute('role')).toBe('link');
     await act(async () => chip.click());
-    expect(opened).toEqual(['lody://session/ses_target']);
+    expect(opened).toEqual(['tars://session/ses_target']);
     await act(async () =>
       chip.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
       )
     );
-    expect(opened).toEqual(['lody://session/ses_target', 'lody://session/ses_target']);
+    expect(opened).toEqual(['tars://session/ses_target', 'tars://session/ses_target']);
   });
 
   it.each([

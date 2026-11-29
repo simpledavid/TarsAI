@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 import { createSessionControlPlaneMirror } from '@lody/shared/session-control-plane';
 // @vitest-environment jsdom
 import { cloudOperations } from '../src/lib/cloud-api-operations';
@@ -660,7 +661,7 @@ describe('useSessionActions', () => {
       const creating = actions.createSession(payload);
       if (version) expect((await creating).sessionMeta.historyBackend).toBe('roost');
       else {
-        await expect(creating).rejects.toThrow(/Update Lody/);
+        await expect(creating).rejects.toThrow(/Update Tars/);
         expect(metaRepo.getSession('encrypted-roost' as SessionId)).toBeUndefined();
       }
     }

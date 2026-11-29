@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -452,7 +453,7 @@ it('uninstalls an installed EverMe after confirming, keeps a failure retryable, 
   expect(labels).not.toContain('Uninstall');
 });
 
-it('offers no uninstall on a machine whose Lody cannot run it', async () => {
+it('offers no uninstall on a machine whose Tars cannot run it', async () => {
   mocks.byProvider.everme = {
     ...mocks.provider,
     result: { type: 'machine/memory', status: 'ready', memories: [], agents: [] },
@@ -564,7 +565,7 @@ it('locks selection and navigation until the batch finishes saving', async () =>
   expect(document.querySelector('[role="dialog"]')).toBeNull();
 });
 
-it('creates in nmem then retries only the Lody association if saving fails', async () => {
+it('creates in nmem then retries only the Tars association if saving fails', async () => {
   ready();
   mocks.failSave = true;
   let enrolled = false;
@@ -608,7 +609,7 @@ it('creates in nmem then retries only the Lody association if saving fails', asy
   expect(container.textContent).toContain('Writing lessons');
 });
 
-it('updates the provider profile and Lody metadata, then removes only the import', async () => {
+it('updates the provider profile and Tars metadata, then removes only the import', async () => {
   ready();
   mocks.entries = [saved];
   await renderSetting();
@@ -624,7 +625,7 @@ it('updates the provider profile and Lody metadata, then removes only the import
     { ...saved, name: 'My reviewer', description: 'Local description' },
   ]);
   expect(mocks.provider.result.memories[0]?.name).toBe('My reviewer');
-  await click('Remove My reviewer from Lody');
+  await click('Remove My reviewer from Tars');
   await renderSetting();
   // Emptied, the block offers the step rather than describing the absence —
   // the same full-width control the other provider offers in its own empty
@@ -655,7 +656,7 @@ it('keeps saved memories listed after their provider is removed from the machine
   expect(container.textContent).toContain('Review lessons');
   expect(container.textContent).toContain('Nowledge Mem is not installed on this machine');
   expect(button('Get Nowledge Mem')).toBeTruthy();
-  expect(button(`Remove ${saved.name} from Lody`)).toBeTruthy();
+  expect(button(`Remove ${saved.name} from Tars`)).toBeTruthy();
 });
 
 it('uses only associated identities in the Role picker and prevents selecting a deleted provider identity', async () => {

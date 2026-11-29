@@ -1,3 +1,4 @@
+/** Modified for Tars workspace identity; see TARS.md. */
 import { fileLocksLegacy } from '@/utils/file-lock';
 import crypto from 'crypto';
 import fs from 'fs/promises';
@@ -10,7 +11,7 @@ import {
   type PlatformKind,
 } from '@lody/platform';
 import { getServerNow } from '@lody/shared';
-import { getLodyDataDir } from '@lody/shared/node/installation-profile';
+import { getInstallationProfile, getLodyDataDir } from '@lody/shared/node/installation-profile';
 import { loadEnv } from '@/utils/const';
 import type { Logger } from '@/utils/logger';
 import type { LocalWorkspaceCatalogService } from '@/lib/local-workspace-catalog';
@@ -91,7 +92,7 @@ export async function loadOrCreateLocalIdentity(
   return identity;
 }
 
-export const LOCAL_WORKSPACE_NAME = 'Lody';
+export const LOCAL_WORKSPACE_NAME = getInstallationProfile('local').desktopProductName;
 export const LOCAL_WORKSPACE_SLUG = 'local';
 
 export type LocalWorkspaceListItem = {

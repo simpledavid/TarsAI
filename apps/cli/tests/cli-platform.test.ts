@@ -1,3 +1,4 @@
+/** Modified for Tars workspace identity. */
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
@@ -127,6 +128,7 @@ describe('ensureImplicitLocalWorkspace', () => {
       logger,
     });
     expect(workspace.id.startsWith('lw_')).toBe(true);
+    expect(workspace.name).toBe('Tars');
     expect(workspace.slug).toBe(LOCAL_WORKSPACE_SLUG);
     expect(workspace.role).toBe('owner');
     expect(writes).toHaveLength(1);

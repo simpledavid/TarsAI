@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -150,7 +151,7 @@ describe('Schedule editor', () => {
     expect(props.onSave).not.toHaveBeenCalled();
     submit();
     expect(vi.mocked(props.onSave).mock.calls[0]![0].prompt).toBe(
-      '[@Review changes](lody://session/sess_review) '
+      '[@Review changes](tars://session/sess_review) '
     );
   });
 
@@ -159,7 +160,7 @@ describe('Schedule editor', () => {
     await act(async () => root.render(<ScheduleMentionForm {...props} />));
     submit();
     const saved = vi.mocked(props.onSave).mock.calls[0]![0];
-    expect(saved.prompt).toBe('[@Review changes](lody://session/sess_review)');
+    expect(saved.prompt).toBe('[@Review changes](tars://session/sess_review)');
     act(() => root.unmount());
     root = createRoot(container);
     props.initial = saved;

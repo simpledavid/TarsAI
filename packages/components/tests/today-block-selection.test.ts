@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 import { LoroDoc } from 'loro-crdt';
 import { describe, expect, it } from 'vitest';
 import {
@@ -69,7 +70,7 @@ describe('Today block selection', () => {
     const plain = serializeTodayFragments(fragments, (mention) =>
       todayMentionMarkdown(mention, { workspaceId: 'ws1', title: 'Fix [login]' })
     );
-    expect(plain).toBe('- a\n  - b\n- c[@Fix \\[login\\]](lody://session/sess-1?workspace=ws1)');
+    expect(plain).toBe('- a\n  - b\n- c[@Fix \\[login\\]](tars://session/sess-1?workspace=ws1)');
     const parsed = parseTodayClipboard({ json: JSON.stringify({ v: 2, fragments }), text: plain });
     expect(parsed).toEqual(fragments);
     const target = openTodayOutline(new LoroDoc());
@@ -85,11 +86,11 @@ describe('Today block selection', () => {
     const resolve = (link: string) => readPastedSessionLink(link, 'ws1')?.sessionId ?? null;
     expect(
       linkifyTodayText(
-        'see [@Fix \\[x\\]](lody://session/s1?workspace=ws1) and lody://session/s2. Not lody://session/s3?workspace=other',
+        'see [@Fix \\[x\\]](tars://session/s1?workspace=ws1) and tars://session/s2. Not tars://session/s3?workspace=other',
         resolve
       )
     ).toEqual({
-      text: `see ${TODAY_MENTION_CHAR} and ${TODAY_MENTION_CHAR}. Not lody://session/s3?workspace=other`,
+      text: `see ${TODAY_MENTION_CHAR} and ${TODAY_MENTION_CHAR}. Not tars://session/s3?workspace=other`,
       mentions: [
         { start: 4, kind: 'session', id: 's1' },
         { start: 10, kind: 'session', id: 's2' },
@@ -145,9 +146,9 @@ describe('Today convert-to-task prompt', () => {
     );
     model.insertMention(id('Refactor sync'), 0, 0, { kind: 'session', id: 'sess-1' });
     const [fragment] = model.extract([id('Refactor sync')]);
-    const link = (mention: { id: string }) => `[@${mention.id}](lody://session/${mention.id})`;
+    const link = (mention: { id: string }) => `[@${mention.id}](tars://session/${mention.id})`;
     expect(buildConvertPrompt(fragment!, link)).toBe(
-      '[@sess-1](lody://session/sess-1)Refactor sync\n- keep it deterministic\n  - no sleeps\n- [@sess-7](lody://session/sess-7)'
+      '[@sess-1](tars://session/sess-1)Refactor sync\n- keep it deterministic\n  - no sleeps\n- [@sess-7](tars://session/sess-7)'
     );
   });
 });

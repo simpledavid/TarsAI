@@ -1,3 +1,4 @@
+/** Modified for Tars protocol registration; see TARS.md. */
 import { app } from 'electron'
 import { runCommandTextLegacy } from '@lody/shared/node/process'
 import fs from 'node:fs'
@@ -185,7 +186,7 @@ function registerLinuxAppImageProtocolHandler({
     'Type=Application',
     `Icon=${sanitizeDesktopEntryValue(installedIconPath)}`,
     `StartupWMClass=${sanitizeDesktopEntryValue(desktopAppId)}`,
-    `MimeType=${[...new Set([protocol, 'lody'])].map((scheme) => `x-scheme-handler/${scheme};`).join('')}`,
+    `MimeType=${[...new Set([protocol, LODY_PROTOCOLS.resource])].map((scheme) => `x-scheme-handler/${scheme};`).join('')}`,
     'Categories=Utility;',
     ''
   ].join('\n')
@@ -213,8 +214,10 @@ function registerLinuxAppImageProtocolHandler({
     return
   }
 
-  for (const scheme of [...new Set(makeDefault ? [protocol, 'lody'] : [protocol])]) {
-    if (scheme === 'lody' && !makeDefault) continue
+  for (const scheme of [
+    ...new Set(makeDefault ? [protocol, LODY_PROTOCOLS.resource] : [protocol])
+  ]) {
+    if (scheme === LODY_PROTOCOLS.resource && !makeDefault) continue
     runDesktopIntegrationCommand(
       'xdg-mime',
       ['default', desktopFileId, `x-scheme-handler/${scheme}`],
@@ -250,8 +253,8 @@ export function setDefaultLodyProtocolClient(): boolean {
   const appEntry = resolveDefaultAppEntryPath()
   const result =
     !app.isPackaged && appEntry
-      ? app.setAsDefaultProtocolClient('lody', process.execPath, [appEntry])
-      : app.setAsDefaultProtocolClient('lody')
+      ? app.setAsDefaultProtocolClient(LODY_PROTOCOLS.resource, process.execPath, [appEntry])
+      : app.setAsDefaultProtocolClient(LODY_PROTOCOLS.resource)
   if (installationOptions)
     registerLinuxAppImageProtocolHandler({ ...installationOptions, makeDefault: true })
   return result
@@ -260,8 +263,8 @@ export function setDefaultLodyProtocolClient(): boolean {
 export function isDefaultLodyProtocolClient(): boolean {
   const appEntry = resolveDefaultAppEntryPath()
   return !app.isPackaged && appEntry
-    ? app.isDefaultProtocolClient('lody', process.execPath, [appEntry])
-    : app.isDefaultProtocolClient('lody')
+    ? app.isDefaultProtocolClient(LODY_PROTOCOLS.resource, process.execPath, [appEntry])
+    : app.isDefaultProtocolClient(LODY_PROTOCOLS.resource)
 }
 
 export function registerLodyProtocolClient(options: RegisterProtocolClientOptions): void {

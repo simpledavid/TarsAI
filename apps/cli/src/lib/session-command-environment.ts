@@ -1,4 +1,6 @@
+/** Modified for Tars workspace identity; see TARS.md. */
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { LOCAL_WORKSPACE_NAME } from './cli-platform';
 import {
   getMachineRoomId,
   isLoroRepoDocDeleted,
@@ -302,7 +304,7 @@ export function createLocalSessionCommandEnvironment(args: {
       machineId,
       machineName: args.machineName,
     },
-    workspace: { id: workspaceId, name: 'Lody', slug: 'local', role: 'owner' },
+    workspace: { id: workspaceId, name: LOCAL_WORKSPACE_NAME, slug: 'local', role: 'owner' },
     manager,
     host: args.host,
     async checkMachineAccess(target) {

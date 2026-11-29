@@ -1,3 +1,4 @@
+/** Modified for the Tars fork; see TARS.md for origin and scope. */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -5,12 +6,12 @@ import { resolvePlatformKind, type PlatformKind } from '../platform-kind';
 
 export type InstallationProfile = {
   platform: PlatformKind;
-  namespace: 'lody' | 'lody-oss';
-  dataDirectoryName: '.lody' | '.lody-oss';
-  desktopProtocol: 'lody' | 'lody-oss';
-  desktopProductName: 'Lody' | 'Lody OSS';
-  desktopAppId: 'ai.lody.desktop' | 'dev.loro.lody.oss';
-  localCliHostPort: 17_788 | 17_789;
+  namespace: 'lody' | 'tars';
+  dataDirectoryName: '.lody' | '.tars';
+  desktopProtocol: 'lody' | 'tars-local';
+  desktopProductName: 'Lody' | 'Tars';
+  desktopAppId: 'ai.lody.desktop' | 'dev.simpledavid.tars.desktop';
+  localCliHostPort: 17_788 | 17_889;
 };
 
 const CLOUD_PROFILE: InstallationProfile = {
@@ -25,12 +26,12 @@ const CLOUD_PROFILE: InstallationProfile = {
 
 const LOCAL_PROFILE: InstallationProfile = {
   platform: 'local',
-  namespace: 'lody-oss',
-  dataDirectoryName: '.lody-oss',
-  desktopProtocol: 'lody-oss',
-  desktopProductName: 'Lody OSS',
-  desktopAppId: 'dev.loro.lody.oss',
-  localCliHostPort: 17_789,
+  namespace: 'tars',
+  dataDirectoryName: '.tars',
+  desktopProtocol: 'tars-local',
+  desktopProductName: 'Tars',
+  desktopAppId: 'dev.simpledavid.tars.desktop',
+  localCliHostPort: 17_889,
 };
 
 /**
@@ -82,7 +83,7 @@ export class LodyDataDirUnavailableError extends Error {
  * Resolve the data directory and make sure it exists before a caller hands a path
  * inside it to `git`, an ACP process cwd, or the filesystem.
  *
- * `LODY_DATA_DIR` and the OSS `.lody-oss` profile both move this root, so deriving it
+ * `LODY_DATA_DIR` and the OSS `.tars` profile both move this root, so deriving it
  * is the ONLY supported way to name it; a literal `~/.lody` join reaches a directory
  * that need not exist on the running installation.
  */

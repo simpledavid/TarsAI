@@ -1,3 +1,4 @@
+/** Modified for the Tars fork; see TARS.md for origin and scope. */
 import {
   LODY_PROTOCOLS,
   SESSION_LINK_SCHEMES
@@ -14,5 +15,5 @@ export function withDesktopResourceProtocols(protocols) {
       ? LODY_PROTOCOLS.local
       : LODY_PROTOCOLS.stable
   const missing = [LODY_PROTOCOLS.resource, callback].filter((scheme) => !schemes.has(scheme))
-  return missing.length ? [...entries, { name: 'Lody links', schemes: missing }] : entries
+  return missing.length ? [...entries, { name: 'Tars links', schemes: missing }] : entries
 }

@@ -1,3 +1,4 @@
+/** Modified for Tars product labels and resource links. */
 // @vitest-environment jsdom
 
 import { act } from 'react';
@@ -268,7 +269,7 @@ describe('WorkspaceJoinRequestRoute', () => {
         [...container.querySelectorAll('button')].find((b) => b.textContent === 'Verify email')
       ).toBeUndefined();
       expect(
-        [...container.querySelectorAll('button')].find((b) => b.textContent === 'Open Lody Desktop')
+        [...container.querySelectorAll('button')].find((b) => b.textContent === 'Open Tars Desktop')
       ).toBeDefined();
     } finally {
       await act(async () => root.unmount());

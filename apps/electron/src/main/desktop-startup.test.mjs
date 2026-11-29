@@ -1,3 +1,4 @@
+/** Modified for Tars resource handoffs; see TARS.md. */
 import assert from 'node:assert/strict'
 import { before, after, test } from 'node:test'
 import { EventEmitter } from 'node:events'
@@ -323,10 +324,10 @@ void test('bundled entry hands a portable link to the running desktop instead of
   const run = launch(t, {
     port: owner.port,
     e2e: true,
-    initialUrl: 'lody://session/session-1?workspace=workspace-1'
+    initialUrl: 'tars://session/session-1?workspace=workspace-1'
   })
   await run.done
-  assert.equal(await received.promise, 'lody://session/session-1?workspace=workspace-1')
+  assert.equal(await received.promise, 'tars://session/session-1?workspace=workspace-1')
   assert.deepEqual(
     run.events.filter(([name]) => !['scheme', 'name'].includes(name)).map(([name]) => name),
     ['quit']
@@ -349,11 +350,11 @@ void test('a Host-conflicted startup refuses handoffs until a fresh owner starts
   const blockedEndpoint = { host: '127.0.0.1', port: blocked.getLeasePort() }
 
   assert.equal(
-    await handOffDesktopDeepLink('lody://session/blocked-startup', blockedEndpoint),
+    await handOffDesktopDeepLink('tars://session/blocked-startup', blockedEndpoint),
     false
   )
   await new Promise((resolve) => daemon.server.close(resolve))
-  assert.equal(await handOffDesktopDeepLink('lody://session/still-blocked', blockedEndpoint), false)
+  assert.equal(await handOffDesktopDeepLink('tars://session/still-blocked', blockedEndpoint), false)
 
   dialog.resolve()
   await blocked.done
@@ -361,7 +362,7 @@ void test('a Host-conflicted startup refuses handoffs until a fresh owner starts
 
   const recovered = launch(t)
   await recovered.applicationStarted
-  const target = 'lody://session/recovered-owner'
+  const target = 'tars://session/recovered-owner'
   assert.equal(
     await handOffDesktopDeepLink(target, {
       host: '127.0.0.1',
@@ -381,7 +382,7 @@ void test('slow startup keeps a portable handoff pending until launch handling b
   const hostProbe = Promise.withResolvers()
   const run = launch(t, { hostProbeGate: hostProbe })
   await run.hostProbeStarted
-  const target = 'lody://session/slow-startup'
+  const target = 'tars://session/slow-startup'
   const accepted = handOffDesktopDeepLink(target, {
     host: '127.0.0.1',
     port: run.getLeasePort()

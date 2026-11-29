@@ -1,3 +1,4 @@
+/** Modified for Tars resource links; see TARS.md. */
 import { describe, expect, it } from 'vitest';
 import {
   buildConversationMarkdown,
@@ -26,7 +27,7 @@ it('exports workspace-scoped links while leaving source history untouched', () =
   const history = [entry('user', [textItem('See [Old](session://child) and `session://example`')])];
   const snapshot = structuredClone(history);
   const result = buildConversationMarkdown({ history, workspaceId: 'ws_1' });
-  expect(result.markdown).toContain('[Old](lody://session/child?workspace=ws_1)');
+  expect(result.markdown).toContain('[Old](tars://session/child?workspace=ws_1)');
   expect(result.markdown).toContain('`session://example`');
   expect(result.stats.chars).toBe(result.markdown.length);
   expect(history).toEqual(snapshot);

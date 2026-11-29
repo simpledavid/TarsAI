@@ -1,3 +1,4 @@
+/** Modified for Tars resource handoffs; see TARS.md. */
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -169,10 +170,10 @@ void test('a lease never accepts cloud callbacks or unsupported routes', async (
   assert.equal(received, undefined)
 
   assert.equal(
-    await handOffDesktopDeepLink('lody://chat/new?machine=machine-1&project=project-1', endpoint),
+    await handOffDesktopDeepLink('tars://chat/new?machine=machine-1&project=project-1', endpoint),
     true
   )
-  assert.equal(received, 'lody://chat/new?machine=machine-1&project=project-1')
+  assert.equal(received, 'tars://chat/new?machine=machine-1&project=project-1')
 
   assert.equal(
     await handOffDesktopDeepLink(
@@ -181,7 +182,7 @@ void test('a lease never accepts cloud callbacks or unsupported routes', async (
     ),
     true
   )
-  assert.equal(received, 'lody://settings/agents?create=codex&machine=machine-1')
+  assert.equal(received, 'tars://settings/agents?create=codex&machine=machine-1')
 
   assert.equal(
     await handOffDesktopDeepLink('lody://settings/agents?create=custom&command=sh', endpoint),
@@ -192,18 +193,18 @@ void test('a lease never accepts cloud callbacks or unsupported routes', async (
 void test('concurrent pending handoffs are delivered in arrival order after ready', async () => {
   const delivered = []
   const admission = createDesktopLaunchAdmission((url) => delivered.push(url))
-  const first = admission.accept('lody://session/first')
-  const second = admission.accept('lody://session/second')
+  const first = admission.accept('tars://session/first')
+  const second = admission.accept('tars://session/second')
 
   admission.markReady()
-  const third = admission.accept('lody://session/third')
+  const third = admission.accept('tars://session/third')
   assert.equal(await first, true)
   assert.equal(await second, true)
   assert.equal(await third, true)
   assert.deepEqual(delivered, [
-    'lody://session/first',
-    'lody://session/second',
-    'lody://session/third'
+    'tars://session/first',
+    'tars://session/second',
+    'tars://session/third'
   ])
 })
 
