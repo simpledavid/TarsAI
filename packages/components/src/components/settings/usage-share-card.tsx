@@ -879,7 +879,7 @@ export function UsageShareCard({
   const header = (
     <div {...stylex.props(styles.header)}>
       <img src={lodyLogo} alt="" {...stylex.props(styles.logoSmall)} />
-      <span {...stylex.props(styles.brand, TEXT.body)}>tarscase</span>
+      <span {...stylex.props(styles.brand, TEXT.body)}>tarscase1</span>
       <span {...stylex.props(styles.range, TEXT.meta)}>{rangeLabel}</span>
     </div>
   );
@@ -935,14 +935,14 @@ export function UsageShareCard({
       {wide ? (
         <>
           <div {...stylex.props(styles.footerWorkspace, TEXT.body)}>
-            {workspaceName?.trim() || 'tarscase'}
+            {workspaceName?.trim() || 'tarscase1'}
           </div>
           <span {...stylex.props(styles.footerDomain, TEXT.meta)}>lody.ai</span>
         </>
       ) : (
         <div {...stylex.props(styles.footerFlex)}>
           <div {...stylex.props(styles.footerWorkspace, TEXT.body)}>
-            {workspaceName?.trim() || 'tarscase'}
+            {workspaceName?.trim() || 'tarscase1'}
           </div>
           <div {...stylex.props(styles.footerHost, TEXT.meta)}>lody.ai</div>
         </div>
@@ -1026,7 +1026,7 @@ export function UsageShareCard({
     <div {...stylex.props(styles.canvasSignOff)}>
       <img src={lodyLogo} alt="" {...stylex.props(styles.logoMedium)} />
       <span {...stylex.props(styles.canvasWorkspace, TEXT.body)}>
-        {workspaceName?.trim() || 'tarscase'}
+        {workspaceName?.trim() || 'tarscase1'}
       </span>
       <span {...stylex.props(styles.canvasDomain, TEXT.meta)}>lody.ai</span>
       {qrDataUrl ? (

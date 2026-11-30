@@ -89,7 +89,7 @@ void test('resolves the GitHub Releases appcast and ignores blank overrides', ()
   )
 })
 
-void test('tarscase local packaging has no update feed or publishing destination', async () => {
+void test('tarscase1 local packaging has no update feed or publishing destination', async () => {
   const config = parse(
     await readFile(new URL('../../../electron-builder.yml', import.meta.url), 'utf8')
   )

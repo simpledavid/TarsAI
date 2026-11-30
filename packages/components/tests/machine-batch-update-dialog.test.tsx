@@ -146,7 +146,7 @@ describe('machine-batch-update-dialog', () => {
       });
       await render({ open: true, machines: [studio(true)], probe });
       expect(document.body.textContent).toContain(
-        "Couldn't reach this machine through tarscase's cloud; retrying…"
+        "Couldn't reach this machine through tarscase1's cloud; retrying…"
       );
       expect(document.body.textContent).not.toContain('Could not read whether');
       expect(button('Update 1 machines')).toBeUndefined();
@@ -175,7 +175,7 @@ describe('machine-batch-update-dialog', () => {
         await flush();
       }
       expect(document.body.textContent).toContain(
-        "Couldn't reach this machine through tarscase's cloud. Try again in a moment."
+        "Couldn't reach this machine through tarscase1's cloud. Try again in a moment."
       );
       expect(document.body.textContent).toContain('HTTP 503 cluster_not_ready');
       const attempts = probe.mock.calls.length;

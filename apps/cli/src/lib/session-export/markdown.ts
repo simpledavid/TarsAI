@@ -104,7 +104,7 @@ export function buildTranscriptMarkdown(args: {
     `# ${args.session.title ?? args.session.sessionId}`,
     '',
     `- Session ID: \`${args.session.sessionId}\``,
-    `- Session: [Open in tarscase](${buildSessionLink({ sessionId: args.session.sessionId, workspaceId: args.session.workspaceId })})`,
+    `- Session: [Open in tarscase1](${buildSessionLink({ sessionId: args.session.sessionId, workspaceId: args.session.workspaceId })})`,
     `- Agent: ${args.session.agent.type}`,
     `- Created At: ${args.session.createdAt}`,
     `- Archived: ${args.session.archived ? 'yes' : 'no'}`,

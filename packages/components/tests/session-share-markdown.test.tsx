@@ -416,7 +416,7 @@ describe('Markdown session links', () => {
     ['https://app.example/acme/sessions/root?tab=session%3Achild', 'child'],
     ['https://app.example/acme/sessions/root?tab=files', 'root'],
     ['https://app.example/acme/sessions/target', 'target', 'bare'],
-  ])('opens a trusted current-workspace URL inside tarscase: %s', async (url, target, format) => {
+  ])('opens a trusted current-workspace URL inside tarscase1: %s', async (url, target, format) => {
     vi.stubEnv('VITE_SITE_URL', 'https://app.example');
     const store = createStore();
     store.set(currentWorkspaceSlugAtom, 'acme');

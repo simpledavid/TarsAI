@@ -1,9 +1,9 @@
 # Contributing Guide
 
-tarscase fork modification: this guide below records the original Lody contribution
-terms and process for changes submitted to Lody. For work on tarscase, use the
-[tarscase repository](https://github.com/simpledavid/tarscase). For downstream
-distribution, see the [tarscase commercial use notes](COMMERCIAL_USE.md).
+tarscase1 fork modification: this guide below records the original Lody contribution
+terms and process for changes submitted to Lody. For work on tarscase1, use the
+[tarscase1 repository](https://github.com/simpledavid/tarscase1). For downstream
+distribution, see the [tarscase1 commercial use notes](COMMERCIAL_USE.md).
 
 Thank you for your interest in contributing to Lody! Bug reports, documentation improvements, tests, and new features are all welcome.
 

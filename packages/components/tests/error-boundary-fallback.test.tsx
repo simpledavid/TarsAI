@@ -116,7 +116,7 @@ describe('ErrorBoundaryFallback', () => {
     click(button('Try again'));
     expect(resetErrorBoundary).toHaveBeenCalledTimes(1);
 
-    click(button('Reload tarscase'));
+    click(button('Reload tarscase1'));
     expect(mocks.reloadApp).toHaveBeenCalledTimes(1);
   });
 
@@ -172,7 +172,7 @@ describe('ErrorBoundaryFallback', () => {
 
     expect(container.textContent).not.toContain('CONVEX');
     expect(container.textContent).not.toContain('Server Error');
-    expect(container.textContent).toContain('The tarscase backend returned a server error.');
+    expect(container.textContent).toContain('The tarscase1 backend returned a server error.');
 
     click(button('Copy error details'));
     await act(async () => {});
@@ -200,7 +200,7 @@ describe('ErrorBoundaryFallback', () => {
     expect(container.textContent).not.toContain('Hide Error');
     click(button('Try again'));
     expect(reset).toHaveBeenCalledTimes(1);
-    click(button('Reload tarscase'));
+    click(button('Reload tarscase1'));
     expect(mocks.reloadApp).toHaveBeenCalledTimes(1);
   });
 });

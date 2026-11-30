@@ -481,7 +481,7 @@ describe('desktop onboarding flow', () => {
     });
 
     expect(container.textContent).toContain(
-      'tarscase could not download the Agent runtime. Check your connection and try again.'
+      'tarscase1 could not download the Agent runtime. Check your connection and try again.'
     );
     expect(container.textContent).not.toContain('runtime-install-failed');
     await act(async () => {
@@ -552,7 +552,7 @@ describe('desktop onboarding flow', () => {
 
     const alertText = container.querySelector('[role="alert"]')?.textContent;
     expect(alertText).toContain(
-      "tarscase can't save your sign-in because this system's secure storage is unavailable."
+      "tarscase1 can't save your sign-in because this system's secure storage is unavailable."
     );
     expect(alertText).toContain(`Details: ${detail}`);
     expect(container.textContent).not.toContain('Complete sign-in in the browser to continue.');

@@ -78,10 +78,12 @@ const BUNDLED_THEME_EXTENSIONS: BundledVSCodeThemeExtension[] = [
       name: 'desktop-themes',
       publisher: 'tars',
       version: '1.0.0',
-      contributes: { themes: [
-        { label: 'tarscase Paper', uiTheme: 'vs', path: './themes/paper.json' },
-        { label: 'tarscase Orbit', uiTheme: 'vs-dark', path: './themes/orbit.json' },
-      ] },
+      contributes: {
+        themes: [
+          { label: 'tarscase1 Paper', uiTheme: 'vs', path: './themes/paper.json' },
+          { label: 'tarscase1 Orbit', uiTheme: 'vs-dark', path: './themes/orbit.json' },
+        ],
+      },
     },
     files: {
       'themes/paper.json': tarsPaper,
@@ -89,7 +91,7 @@ const BUNDLED_THEME_EXTENSIONS: BundledVSCodeThemeExtension[] = [
       'themes/lody-light.json': lodyLightJson,
       'themes/vesper.json': vesperThemeJson,
     },
-    themeIdsByLabel: { 'tarscase Paper': 'tars-paper', 'tarscase Orbit': 'tars-orbit' },
+    themeIdsByLabel: { 'tarscase1 Paper': 'tars-paper', 'tarscase1 Orbit': 'tars-orbit' },
   },
   {
     // Lody's own light theme — forked from Vitesse Light Soft and tuned so the

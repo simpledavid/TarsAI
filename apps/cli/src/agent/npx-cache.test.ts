@@ -702,7 +702,7 @@ describe('withLodyNpmCacheForNpx', () => {
 });
 
 describe('npm cache isolation helpers', () => {
-  it('recognizes only the tarscase npm cache path', () => {
+  it('recognizes only the tarscase1 npm cache path', () => {
     expect(isLodyNpmCacheDir('/Users/u/.tars/npm-cache', '/Users/u')).toBe(true);
     expect(isLodyNpmCacheDir('/Users/u/.tars/npm-cache/', '/Users/u')).toBe(true);
     expect(isLodyNpmCacheDir('/Users/u/.lody/npm-cache', '/Users/u')).toBe(false);
@@ -772,7 +772,7 @@ describe('purgeBrokenNpxCache', () => {
 });
 
 describe('purgeLodyNpmCache', () => {
-  it('purges only tarscase-owned _npx and _cacache dirs', () => {
+  it('purges only tarscase1-owned _npx and _cacache dirs', () => {
     const cache = '/Users/u/.tars/npm-cache';
     const npx = join(cache, '_npx');
     const cacache = join(cache, '_cacache');

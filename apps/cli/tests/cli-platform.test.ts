@@ -128,7 +128,7 @@ describe('ensureImplicitLocalWorkspace', () => {
       logger,
     });
     expect(workspace.id.startsWith('lw_')).toBe(true);
-    expect(workspace.name).toBe('tarscase');
+    expect(workspace.name).toBe('tarscase1');
     expect(workspace.slug).toBe(LOCAL_WORKSPACE_SLUG);
     expect(workspace.role).toBe('owner');
     expect(writes).toHaveLength(1);

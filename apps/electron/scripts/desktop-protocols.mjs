@@ -15,5 +15,5 @@ export function withDesktopResourceProtocols(protocols) {
       ? LODY_PROTOCOLS.local
       : LODY_PROTOCOLS.stable
   const missing = [LODY_PROTOCOLS.resource, callback].filter((scheme) => !schemes.has(scheme))
-  return missing.length ? [...entries, { name: 'tarscase links', schemes: missing }] : entries
+  return missing.length ? [...entries, { name: 'tarscase1 links', schemes: missing }] : entries
 }

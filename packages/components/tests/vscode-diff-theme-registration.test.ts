@@ -86,7 +86,7 @@ describe('VSCode diff theme registration', () => {
 
       await act(async () => {
         const theme = await getBundledVSCodeThemeById('tars-orbit');
-        if (!theme) throw new Error('tarscase Orbit fixture is missing');
+        if (!theme) throw new Error('tarscase1 Orbit fixture is missing');
         await registerLodyVSCodeThemeForDiffs(theme);
       });
 

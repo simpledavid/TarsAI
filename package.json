@@ -1,8 +1,8 @@
 {
   "x-tars-fork-notice": "Modified for Tars, based on Lody f958e5cd.",
-  "name": "tarscase",
+  "name": "tarscase1",
   "version": "1.0.0",
-  "description": "tarscase - local workspace for coding agents, based on Lody",
+  "description": "tarscase1 - local workspace for coding agents, based on Lody",
   "private": true,
   "scripts": {
     "preinstall": "node scripts/check-node-runtime.mjs && node scripts/guard-nested-workspace-install.mjs",

@@ -163,14 +163,14 @@ void test('always shows onboarding and deep-link launches', () => {
   )
 })
 
-void test('tarscase uses its new display name with the existing installation identity', () => {
+void test('tarscase1 uses its new display name with the existing installation identity', () => {
   const require = createRequire(import.meta.url)
   const {
     getInstallationProfile,
     getLodyDataDir
   } = require('../../../../packages/shared/src/node/installation-profile.cjs')
   const profile = resolveDesktopProfile(getInstallationProfile('local'))
-  assert.equal(profile.desktopProductName, 'tarscase')
+  assert.equal(profile.desktopProductName, 'tarscase1')
   assert.equal(profile.desktopAppId, 'dev.simpledavid.tars.desktop')
   assert.equal(profile.desktopProtocol, 'tars-local')
   assert.equal(profile.desktopIpcNamespace, 'tars')

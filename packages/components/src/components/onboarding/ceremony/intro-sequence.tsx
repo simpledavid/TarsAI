@@ -46,7 +46,7 @@ const INTRO_BEATS: IntroBeat[] = [
     titleKey: 'onboarding.intro.problem',
     titleFallback: 'Stay in the flow.',
     descriptionKey: 'onboarding.intro.problem.description',
-    descriptionFallback: 'tarscase takes over, so the work keeps moving.',
+    descriptionFallback: 'tarscase1 takes over, so the work keeps moving.',
     score: { energy: 0.22, layers: { pad: 1, arp: 0.08, bass: 0.2 } },
   },
   {

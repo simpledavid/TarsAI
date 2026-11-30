@@ -745,9 +745,9 @@ describe('AgentConfigDialog', () => {
       expect.stringContaining('Bub'),
       expect.stringContaining('Dimcode'),
     ]);
-    expect(getOptionButtons().some((option) => option.textContent?.includes('tarscase Agent'))).toBe(
-      false
-    );
+    expect(
+      getOptionButtons().some((option) => option.textContent?.includes('tarscase1 Agent'))
+    ).toBe(false);
     expect(
       getOptionButtons().some((option) => option.textContent?.includes('DeepSeek over Claude Code'))
     ).toBe(false);
@@ -813,7 +813,7 @@ describe('AgentConfigDialog', () => {
 
     await renderDialog(mode, createMachine('Old daemon'));
     expect(toggle().disabled).toBe(true);
-    expect(document.body.textContent).toContain('Update tarscase on this machine');
+    expect(document.body.textContent).toContain('Update tarscase1 on this machine');
 
     await renderDialog(
       mode,
@@ -880,16 +880,16 @@ describe('AgentConfigDialog', () => {
     });
   });
 
-  it('leaves tarscase Agent to its own settings page even while its beta is on', async () => {
+  it('leaves tarscase1 Agent to its own settings page even while its beta is on', async () => {
     store.set(developerModeEnabledAtom, true);
     store.set(lodyAgentBetaEnabledAtom, true);
     await renderDialog(
       { kind: 'create' },
       createMachine('Workstation', { providerSetup: PROVIDER_SETUP_PROTOCOL_VERSION })
     );
-    expect(getOptionButtons().some((option) => option.textContent?.includes('tarscase Agent'))).toBe(
-      false
-    );
+    expect(
+      getOptionButtons().some((option) => option.textContent?.includes('tarscase1 Agent'))
+    ).toBe(false);
     expect(
       listAddableProviders(i18next.t).some((provider) => provider.agentType === 'sorbet')
     ).toBe(false);
@@ -933,11 +933,11 @@ describe('AgentConfigDialog', () => {
     ).toBeNull();
   });
 
-  it('queues tarscase Agent creation and requires provider setup support', async () => {
+  it('queues tarscase1 Agent creation and requires provider setup support', async () => {
     const onSubmit = vi.fn(async () => {});
     const mode: AgentConfigDialogMode = {
       kind: 'create',
-      initialForm: { agentType: 'sorbet', cliType: 'builtin', name: 'tarscase Agent' },
+      initialForm: { agentType: 'sorbet', cliType: 'builtin', name: 'tarscase1 Agent' },
     };
     await renderDialog(mode, createMachine('Legacy workstation'), onSubmit);
     expect(getPrimaryAction('Create').disabled).toBe(true);
@@ -1540,7 +1540,7 @@ describe('AgentConfigDialog', () => {
     );
 
     expect(document.body.textContent).toContain(
-      'tarscase will download and verify it in the background after you add this provider.'
+      'tarscase1 will download and verify it in the background after you add this provider.'
     );
     const createButton = Array.from(document.body.querySelectorAll('button')).find(
       (button) => button.textContent?.trim() === 'Create'

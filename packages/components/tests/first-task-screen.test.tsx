@@ -34,7 +34,7 @@ const project = {
   kind: 'local' as const,
   machineId,
   localProjectId: 'project-1' as LocalProjectId,
-  name: 'tarscase',
+  name: 'tarscase1',
 };
 
 function config(id: string, name: string, targetMachineId = machineId): AgentConfigMeta {
@@ -102,7 +102,7 @@ describe('first task Agent Provider state', () => {
     expect(sessionActions.requestSessionDispatch).not.toHaveBeenCalled();
   });
 
-  it('enters tarscase before background Session creation settles', async () => {
+  it('enters tarscase1 before background Session creation settles', async () => {
     const selected = config('selected', 'Claude Code');
     const store = createStore();
     store.set(userAtom, { id: 'user-1', name: 'User', email: 'user@example.com' });
@@ -156,7 +156,7 @@ describe('first task Agent Provider state', () => {
       sessionActions.startSession.mock.invocationCallOrder[0]
     );
     expect(sessionActions.requestSessionDispatch).not.toHaveBeenCalled();
-    expect(container.textContent).toContain('Enter tarscase');
+    expect(container.textContent).toContain('Enter tarscase1');
 
     await act(async () => {
       resolveStart?.({

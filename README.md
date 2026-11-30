@@ -1,10 +1,10 @@
-# tarscase
+# tarscase1
 
 A local desktop workspace for coding agents, built on [Lody](https://github.com/LodyAI/Lody).
 
 [简体中文](README.zh-CN.md) · [Fork scope and validation](TARS.md)
 
-tarscase starts with Lody's local Electron app, embedded CLI, ACP agent adapters,
+tarscase1 starts with Lody's local Electron app, embedded CLI, ACP agent adapters,
 project/session management, files, diffs and terminal. It is an independent fork.
 The hosted Lody backend and private Web application are not included.
 
@@ -15,8 +15,8 @@ The hosted Lody backend and private Web application are not included.
 Use the Node range in `package.json` and pnpm 10.20.0.
 
 ```sh
-git clone --recurse-submodules https://github.com/simpledavid/tarscase.git
-cd tarscase
+git clone --recurse-submodules https://github.com/simpledavid/tarscase1.git
+cd tarscase1
 corepack pnpm install --frozen-lockfile
 corepack pnpm start:local
 ```
@@ -45,7 +45,7 @@ corepack pnpm build
 ```
 
 On Windows, `corepack pnpm build:electron:win` creates the installer under
-`apps/electron/dist/`. Launch `apps/electron/dist/win-unpacked/tarscase.exe`
+`apps/electron/dist/`. Launch `apps/electron/dist/win-unpacked/tarscase1.exe`
 to try the build directly.
 
 For a local Apple Silicon development app after building:
@@ -54,14 +54,14 @@ For a local Apple Silicon development app after building:
 corepack pnpm --dir apps/electron run package:dev:mac-arm64
 ```
 
-This produces `apps/electron/dist/mac-arm64/tarscase.app`. It is ad-hoc signed and
+This produces `apps/electron/dist/mac-arm64/tarscase1.app`. It is ad-hoc signed and
 not notarized. The development command allows native library loading without an
 Apple Team ID; the default release entitlements remain unchanged.
 
 ## License and origin
 
 Based on Lody commit `f958e5cd6ac7551a5e2e47b497d44c01caf633c5`.
-tarscase licenses its own source code and modifications under [Apache-2.0](LICENSE).
+tarscase1 licenses its own source code and modifications under [Apache-2.0](LICENSE).
 Third-party components retain their own licenses. See the [third-party notices](THIRD_PARTY_NOTICES.md).
 Fork changes and verification are documented in [TARS.md](TARS.md).
 The desktop embeds AGPL-3.0-only Flock WASM. If you distribute a desktop build,

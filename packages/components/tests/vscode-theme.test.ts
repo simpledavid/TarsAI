@@ -86,15 +86,18 @@ describe('vscode-theme', () => {
           .map((theme) => theme.id)
       ).toEqual(['tars-paper', 'tars-orbit']);
       const orbit = await getBundledVSCodeThemeById('tars-orbit');
-      expect(orbit?.label).toBe('tarscase Orbit');
+      expect(orbit?.label).toBe('tarscase1 Orbit');
       expect(orbit?.colors['sideBar.background']).toBe('#151B2F');
       expect(orbit?.colors['editor.background']).toBe('#101426');
     });
 
-    it('paints the startup shell in the same palette as each tarscase workspace', async () => {
-      for (const [mode, id] of [['light', 'tars-paper'], ['dark', 'tars-orbit']] as const) {
+    it('paints the startup shell in the same palette as each tarscase1 workspace', async () => {
+      for (const [mode, id] of [
+        ['light', 'tars-paper'],
+        ['dark', 'tars-orbit'],
+      ] as const) {
         const theme = await getBundledVSCodeThemeById(id);
-        if (!theme) throw new Error('Missing tarscase theme: ' + id);
+        if (!theme) throw new Error('Missing tarscase1 theme: ' + id);
         const vars = createLodyThemeCssVariables(theme);
         expect(BOOT_SHELL_COLORS[mode]).toEqual({
           canvas: vars['--background'],

@@ -160,7 +160,7 @@ function DefaultLinkHandlerSetting() {
   if (!app) return null;
   return (
     <CompactRow
-      label={t('deepLink.defaultHandler', 'Open tarscase links with this app')}
+      label={t('deepLink.defaultHandler', 'Open tarscase1 links with this app')}
       helper={message ?? undefined}
       info={t(
         'deepLink.defaultHandlerHelp',
@@ -299,10 +299,10 @@ function DevbarSettingsControls() {
   return (
     <>
       <CompactRow
-        label={t('settings.about.devbar', 'tarscase Devbar')}
+        label={t('settings.about.devbar', 'tarscase1 Devbar')}
         info={t(
           'settings.about.devbarHelper',
-          'Starts local performance diagnostics for this tarscase session.'
+          'Starts local performance diagnostics for this tarscase1 session.'
         )}
       >
         <Button
@@ -367,7 +367,7 @@ function DevbarSettingsControls() {
         </CompactRow>
       )}
       {failed && (
-        <CompactRow label={t('settings.about.devbar', 'tarscase Devbar')}>
+        <CompactRow label={t('settings.about.devbar', 'tarscase1 Devbar')}>
           <span {...stylex.props(styles.status, styles.statusError)}>
             <AlertCircle {...stylex.props(styles.statusIcon)} />
             {t('settings.about.devbarError', 'Devbar could not be started.')}
@@ -448,8 +448,10 @@ export function AboutSettingsComponent() {
         <CompactRow
           label={
             displayVersion
-              ? t('settings.about.versionLine', 'tarscase {{version}}', { version: displayVersion })
-              : 'tarscase'
+              ? t('settings.about.versionLine', 'tarscase1 {{version}}', {
+                  version: displayVersion,
+                })
+              : 'tarscase1'
           }
           helper={
             <span {...stylex.props(styles.facts)}>
@@ -522,7 +524,7 @@ export function AboutSettingsComponent() {
       </CompactSection>
 
       {/* Each row is its own link: the name, and a quiet mark for where it
-        leads (↗ out of tarscase, › into a dialog). A button beside the name would
+        leads (↗ out of tarscase1, › into a dialog). A button beside the name would
         only say the name again. Downloads has two destinations, so its row
         names the two channels, in the same quiet ink. */}
       <CompactSection>

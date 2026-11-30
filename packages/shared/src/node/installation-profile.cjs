@@ -17,7 +17,7 @@ const LOCAL_PROFILE = Object.freeze({
   namespace: 'tars',
   dataDirectoryName: '.tars',
   desktopProtocol: 'tars-local',
-  desktopProductName: 'tarscase',
+  desktopProductName: 'tarscase1',
   desktopAppId: 'dev.simpledavid.tars.desktop',
   localCliHostPort: 17889,
 });
