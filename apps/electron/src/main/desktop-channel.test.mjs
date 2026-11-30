@@ -1,5 +1,6 @@
 /** Modified for the Tars fork; see TARS.md for origin and scope. */
 import assert from 'node:assert/strict'
+import path from 'node:path'
 import test from 'node:test'
 import { createRequire } from 'node:module'
 import {
@@ -162,14 +163,14 @@ void test('always shows onboarding and deep-link launches', () => {
   )
 })
 
-void test('Tars local desktop owns its name, protocol, storage and IPC namespace', () => {
+void test('tarscase uses its new display name with the existing installation identity', () => {
   const require = createRequire(import.meta.url)
   const {
     getInstallationProfile,
     getLodyDataDir
   } = require('../../../../packages/shared/src/node/installation-profile.cjs')
   const profile = resolveDesktopProfile(getInstallationProfile('local'))
-  assert.equal(profile.desktopProductName, 'Tars')
+  assert.equal(profile.desktopProductName, 'tarscase')
   assert.equal(profile.desktopAppId, 'dev.simpledavid.tars.desktop')
   assert.equal(profile.desktopProtocol, 'tars-local')
   assert.equal(profile.desktopIpcNamespace, 'tars')
@@ -178,7 +179,7 @@ void test('Tars local desktop owns its name, protocol, storage and IPC namespace
   const previous = process.env.LODY_DATA_DIR
   delete process.env.LODY_DATA_DIR
   try {
-    assert.equal(getLodyDataDir('local', '/home/example'), '/home/example/.tars')
+    assert.equal(getLodyDataDir('local', '/home/example'), path.join('/home/example', '.tars'))
   } finally {
     if (previous !== undefined) process.env.LODY_DATA_DIR = previous
   }

@@ -269,7 +269,7 @@ describe('WorkspaceJoinRequestRoute', () => {
         [...container.querySelectorAll('button')].find((b) => b.textContent === 'Verify email')
       ).toBeUndefined();
       expect(
-        [...container.querySelectorAll('button')].find((b) => b.textContent === 'Open Tars Desktop')
+        [...container.querySelectorAll('button')].find((b) => b.textContent === 'Open tarscase Desktop')
       ).toBeDefined();
     } finally {
       await act(async () => root.unmount());

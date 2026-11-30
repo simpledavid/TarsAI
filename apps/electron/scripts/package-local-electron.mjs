@@ -120,7 +120,7 @@ function cleanupGeneratedConfig() {
   rmSync(generatedConfigDirectory, { recursive: true, force: true })
 }
 
-console.log(`[package-electron] packaging Tars ${version}`)
+console.log(`[package-electron] packaging tarscase ${version}`)
 
 const runner = resolveRunner()
 

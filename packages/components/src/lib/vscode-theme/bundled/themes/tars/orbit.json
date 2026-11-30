@@ -1,5 +1,5 @@
 {
-  "name": "Tars Orbit",
+  "name": "tarscase Orbit",
   "include": "./vesper.json",
   "colors": {
     "editor.background": "#101426",

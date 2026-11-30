@@ -32,7 +32,7 @@ describe('installation profile', () => {
       desktopProtocol: 'tars-local',
       localCliHostPort: 17_889,
     });
-    expect(getInstallationProfile('local')).toMatchObject({ desktopProductName: 'Tars', desktopAppId: 'dev.simpledavid.tars.desktop' });
+    expect(getInstallationProfile('local')).toMatchObject({ desktopProductName: 'tarscase', desktopAppId: 'dev.simpledavid.tars.desktop' });
     expect(require('../src/node/installation-profile.cjs').getInstallationProfile('local')).toEqual(getInstallationProfile('local'));
     expect(getLodyDataDir('cloud', '/home/alice')).toBe(path.join('/home/alice', '.lody'));
     expect(getLodyDataDir('local', '/home/alice')).toBe(path.join('/home/alice', '.tars'));

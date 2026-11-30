@@ -1,8 +1,8 @@
 # Modified for Tars; see TARS.md for origin and scope.
 appId: dev.simpledavid.tars.desktop
-productName: Tars
+productName: tarscase
 protocols:
-  - name: Tars Desktop
+  - name: tarscase Desktop
     schemes:
       - tars
       - tars-local
@@ -88,15 +88,15 @@ electronLanguages:
   - en_US
   - en-US
 win:
-  executableName: tars-local
+  executableName: tarscase
   icon: build/icon.ico
 nsis:
   # GitHub Releases rewrites spaces in uploaded asset names to periods, which would
   # desynchronize the file names electron-builder records in latest*.yml from the
   # ones electron-updater can actually download on Windows/Linux. productName is
-  # "Tars", so every artifact name here uses a space-free token instead of
+  # "tarscase", so every artifact name here uses a space-free token instead of
   # ${productName}. macOS updates use Sparkle appcast.xml, not latest-mac.yml.
-  artifactName: Tars-${version}-${arch}-setup.${ext}
+  artifactName: tarscase-${version}-${arch}-setup.${ext}
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
@@ -118,7 +118,7 @@ mac:
   extendInfo:
     NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
     NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
-    NSCameraUsageDescription: Tars uses the camera only when you scan another member's ledger verification QR code.
+    NSCameraUsageDescription: tarscase uses the camera only when you scan another member's ledger verification QR code.
     NSUserNotificationAlertStyle: banner
     SUEnableInstallerLauncherService: false
     CFBundleLocalizations:
@@ -136,13 +136,13 @@ mac:
   # Local builds without Apple credentials are still fine: electron-builder skips
   # signing (and therefore notarization) with a warning rather than failing.
   notarize: false
-  artifactName: Tars-${version}-${arch}.${ext}
+  artifactName: tarscase-${version}-${arch}.${ext}
 dmg:
-  artifactName: Tars-${version}-${arch}.${ext}
+  artifactName: tarscase-${version}-${arch}.${ext}
   writeUpdateInfo: false
 linux:
   icon: build/icon.png
-  executableName: tarsDesktop
+  executableName: tarscase
   syncDesktopName: true
   target:
     - AppImage
@@ -151,11 +151,11 @@ linux:
   maintainer: simpledavid
   category: Utility
 appImage:
-  artifactName: Tars-${version}-${arch}.${ext}
+  artifactName: tarscase-${version}-${arch}.${ext}
 snap:
-  artifactName: Tars-${version}-${arch}.${ext}
+  artifactName: tarscase-${version}-${arch}.${ext}
 deb:
-  artifactName: Tars-${version}-${arch}.${ext}
+  artifactName: tarscase-${version}-${arch}.${ext}
 includePdb: false
 npmRebuild: false
 publish: null

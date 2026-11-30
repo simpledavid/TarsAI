@@ -661,7 +661,7 @@ describe('useSessionActions', () => {
       const creating = actions.createSession(payload);
       if (version) expect((await creating).sessionMeta.historyBackend).toBe('roost');
       else {
-        await expect(creating).rejects.toThrow(/Update Tars/);
+        await expect(creating).rejects.toThrow(/Update tarscase/);
         expect(metaRepo.getSession('encrypted-roost' as SessionId)).toBeUndefined();
       }
     }

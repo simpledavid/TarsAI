@@ -75,9 +75,9 @@ export class OnboardingPage {
     await this.openAgentConfiguration();
     await this.page.getByRole('button', { name: /^(Skip for now|稍后再配置)$/u }).click();
     await expect(
-      this.page.getByRole('heading', { name: /^(Explore Tars|探索 Tars)$/u })
+      this.page.getByRole('heading', { name: /^(Explore tarscase|探索 tarscase)$/u })
     ).toBeVisible();
-    await this.page.getByRole('button', { name: /^(Enter Tars|进入 Tars)$/u }).click();
+    await this.page.getByRole('button', { name: /^(Enter tarscase|进入 tarscase)$/u }).click();
     await expect(this.page.locator('#chat-prompt')).toBeVisible({ timeout: 60_000 });
     await expect(this.page).toHaveURL(/#\/local\/chat(?:\?.*)?$/u);
   }
@@ -152,7 +152,7 @@ export class OnboardingPage {
   async openAgentConfiguration(): Promise<void> {
     // The intro can finish while local bootstrap is pending. Its final CTA stays
     // available, whereas the transient Skip intro button may already be gone.
-    await this.page.getByRole('button', { name: /^(Configure Tars|开始配置)$/u }).click();
+    await this.page.getByRole('button', { name: /^(Configure tarscase|开始配置)$/u }).click();
     await expect(
       this.page.getByRole('heading', { name: /^(Connect a coding agent|连接一个编码 Agent)$/u })
     ).toBeVisible();

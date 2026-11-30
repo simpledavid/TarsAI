@@ -1,17 +1,17 @@
 {
   "x-tars-fork-notice": "Modified for Tars, based on Lody f958e5cd.",
   "name": "@lody/electron",
-  "productName": "Tars",
+  "productName": "tarscase",
   "desktopName": "dev.simpledavid.tars.desktop.desktop",
   "private": true,
   "version": "0.1.0",
-  "description": "Tars Desktop - local workspace for coding agents",
+  "description": "tarscase Desktop - local workspace for coding agents",
   "main": "./out/main/index.js",
   "author": "simpledavid",
   "contributors": [
     "LodyAI and the Lody contributors (upstream)"
   ],
-  "homepage": "https://github.com/simpledavid/TarsAI",
+  "homepage": "https://github.com/simpledavid/tarscase",
   "scripts": {
     "format": "oxfmt",
     "test": "node scripts/run-tests.mjs && pnpm run test:release",

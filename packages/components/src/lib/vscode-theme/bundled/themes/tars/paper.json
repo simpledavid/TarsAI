@@ -1,5 +1,5 @@
 {
-  "name": "Tars Paper",
+  "name": "tarscase Paper",
   "include": "./lody-light.json",
   "colors": {
     "editor.background": "#F8F9FD",

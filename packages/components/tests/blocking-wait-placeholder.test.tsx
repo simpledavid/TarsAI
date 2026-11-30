@@ -247,10 +247,10 @@ describe('BlockingWaitPlaceholder', () => {
   it('shows the ways out at once for a failed scan, and clears nothing on its own', () => {
     render(createWorkspaceStore({ scan: 'failed' }));
 
-    expect(text()).toContain("Tars couldn't open this workspace");
+    expect(text()).toContain("tarscase couldn't open this workspace");
     expect(text()).toContain(DAMAGED);
     expect(buttonLabels()).toEqual(
-      expect.arrayContaining(['Reload Tars', 'Clear local cache and retry', 'Copy diagnostics'])
+      expect.arrayContaining(['Reload tarscase', 'Clear local cache and retry', 'Copy diagnostics'])
     );
     expect(text()).toContain('Clear all local data and sign out');
     // The replica may hold edits that never synced: deleting it is the person's call.
@@ -269,7 +269,7 @@ describe('BlockingWaitPlaceholder', () => {
     root = createRoot(container);
     render(createWorkspaceStore({ scan: 'init-failed', initErrorType: 'TypeError' }));
 
-    expect(text()).toContain("Tars couldn't open this workspace");
+    expect(text()).toContain("tarscase couldn't open this workspace");
     expect(text()).toContain(GENERIC);
     expect(text()).not.toContain(DAMAGED);
   });
@@ -311,13 +311,13 @@ describe('BlockingWaitPlaceholder', () => {
       vi.advanceTimersByTime(RECOVERY_DELAY_MS);
     });
 
-    expect(text()).toContain('Tars is taking too long to open');
+    expect(text()).toContain('tarscase is taking too long to open');
     expect(text()).toContain(GENERIC);
-    expect(buttonLabels()).toContain('Reload Tars');
+    expect(buttonLabels()).toContain('Reload tarscase');
     expect(container.querySelector('[data-lody-boot-shell]')).toBeNull();
     expect(shell?.hasAttribute('inert')).toBe(true);
     expect(shell?.querySelector('[role="status"]')).toBeNull();
-    click('Reload Tars');
+    click('Reload tarscase');
     expect(app.reloads).toBe(1);
   });
 
@@ -342,7 +342,7 @@ describe('BlockingWaitPlaceholder', () => {
     });
     renderNode(store, wait('workspace_access_loading'), null);
 
-    expect(text()).toContain('Tars is taking too long to open');
+    expect(text()).toContain('tarscase is taking too long to open');
   });
 
   it('says so when the last clear could not delete everything, and that retrying restarts', async () => {
@@ -353,7 +353,7 @@ describe('BlockingWaitPlaceholder', () => {
     render(createWorkspaceStore({ scan: 'failed' }));
 
     expect(text()).toContain("The last cache clear couldn't remove everything.");
-    expect(text()).toContain('Clearing again restarts Tars');
+    expect(text()).toContain('Clearing again restarts tarscase');
   });
 });
 
@@ -466,11 +466,11 @@ describe('RouteMessage', () => {
       null
     );
 
-    click('Reload Tars');
+    click('Reload tarscase');
     expect(app.reloads).toBe(1);
 
     click('More ways to recover');
-    expect(text()).toContain("Tars couldn't open");
+    expect(text()).toContain("tarscase couldn't open");
     expect(buttonLabels()).toContain('Clear local cache and retry');
   });
 
@@ -510,7 +510,7 @@ describe('StuckConnectionBannerContainer', () => {
 
     click('Recover…');
     expect(buttonLabels()).toEqual(
-      expect.arrayContaining(['Reload Tars', 'Clear local cache and retry', 'Copy diagnostics'])
+      expect.arrayContaining(['Reload tarscase', 'Clear local cache and retry', 'Copy diagnostics'])
     );
     // The full reset replaces the credential, which a cache clear keeps.
     expect(text()).toContain('Clear all local data and sign out');

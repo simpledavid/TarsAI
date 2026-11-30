@@ -67,8 +67,8 @@ afterEach(() => {
 
 describe('ChatFailedDetailDialog', () => {
   it.each([
-    ['sessionCancelFailed', 'Stop request failed', 'Tars will keep trying to end the task.'],
-    ['sessionStopTimedOut', 'Stopping took too long', 'Tars is trying to force it to end.'],
+    ['sessionCancelFailed', 'Stop request failed', 'tarscase will keep trying to end the task.'],
+    ['sessionStopTimedOut', 'Stopping took too long', 'tarscase is trying to force it to end.'],
     ['sessionTerminationFailed', 'Could not stop the task', 'The task may still be running'],
   ])('keeps %s visible with its raw error and recovery guidance', (source, title, guidance) => {
     act(() => {

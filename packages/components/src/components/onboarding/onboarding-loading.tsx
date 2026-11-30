@@ -64,7 +64,7 @@ export function OnboardingLoadingView({
         />
         <motion.img
           src={lodyLogo}
-          alt="Tars"
+          alt="tarscase"
           animate={{ y: [0, -4, 0] }}
           transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
           {...stylex.props(onboardingLoadingSurface.logo)}

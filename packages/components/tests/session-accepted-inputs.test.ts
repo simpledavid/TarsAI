@@ -1189,7 +1189,7 @@ describe('locally accepted Roost input', () => {
     await when(pending, () => Boolean(pending.getSnapshot()[0]?.error));
     // A same-machine preparation failure names that step and keeps the host's reason.
     const prepareFailed =
-      "Tars on this computer couldn't prepare this attachment (Synthetic local transfer unavailable). Make sure the local agent is running and up to date, then continue sending.";
+      "tarscase on this computer couldn't prepare this attachment (Synthetic local transfer unavailable). Make sure the local agent is running and up to date, then continue sending.";
     expect(pending.getSnapshot()).toMatchObject([
       { id: input.id, error: prepareFailed, attachments: [{ error: prepareFailed }] },
     ]);

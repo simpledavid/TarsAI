@@ -1,8 +1,8 @@
-# Tars desktop fork
+# tarscase desktop fork
 
-Tars is an independent local desktop fork of Lody, based on commit
+tarscase is an independent local desktop fork of Lody, based on commit
 `f958e5cd6ac7551a5e2e47b497d44c01caf633c5` (2026-11-29 checkout).
-The project lives on `simpledavid/TarsAI` (`main`), with `LodyAI/Lody` tracked
+The project lives on `simpledavid/tarscase` (`main`), with `LodyAI/Lody` tracked
 as `upstream`. The first three Tars changesets retain their original trees
 and identify the independent Tars automation as author.
 
@@ -12,9 +12,9 @@ The first milestone retains the local Electron/CLI/ACP architecture and changes
 product identity. It does not include the hosted backend, remote team service,
 mobile release, or a migration of earlier Swift Tars data.
 
-| Boundary | Tars local value |
+| Boundary | tarscase local value |
 | --- | --- |
-| Display name | Tars |
+| Display name | tarscase |
 | Desktop version | 0.1.0 |
 | Bundle ID | dev.simpledavid.tars.desktop |
 | Agent data | ~/.tars |
@@ -26,11 +26,11 @@ mobile release, or a migration of earlier Swift Tars data.
 
 These defaults preserve explicit `LODY_DATA_DIR` overrides. Internal package,
 environment and MCP/ACP identifiers remain upstream-compatible. Old Lody
-session links are readable inside Tars but are not advertised as OS protocols.
+session links are readable inside tarscase but are not advertised as OS protocols.
 The TS and CJS installation readers are kept in parity by the installation test.
 
 The modified files are visible in the fork's Git history and carry modification
-notices where the format permits. New Tars icon artwork lives in `branding/`;
+notices where the format permits. New tarscase icon artwork lives in `branding/`;
 upstream copyright, Apache license and third-party notices remain in place.
 Native mobile code retains its separate licenses, including AGPL-3.0-only.
 The desktop also embeds AGPL-3.0-only Flock WASM. See the
@@ -39,15 +39,17 @@ and the corresponding-source obligations.
 
 ## Desktop appearance
 
-Tars Paper and Tars Orbit supply the light and dark workbench palettes. The
+tarscase Paper and tarscase Orbit supply the light and dark workbench palettes. The
 appearance setting also follows the system. The native window, startup shell,
 editor, diff viewer and terminal draw from the selected appearance. The folded
 T in [branding/tars.svg](branding/tars.svg) is the source artwork for the
 app icon, navigation and startup mark. The Aqua Dock option uses the same
-silhouette. The four onboarding prints were generated for Tars.
+silhouette. The four onboarding prints were generated for tarscase.
 
 The [fork isolation decision](.agents/notes/implemented/architecture/2026-11-29-tars-fork.md)
 explains why the product identity is separate while internal package names remain.
+
+The product was renamed from Tars to tarscase. Existing installations keep the same data, preferences, app ID and link schemes.
 
 ## Validation
 

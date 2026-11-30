@@ -209,7 +209,7 @@ describe('session export formatters', () => {
     });
 
     expect(markdown).toContain('# Exporter');
-    expect(markdown).toContain('[Open in Tars](tars://session/session-1?workspace=workspace-1)');
+    expect(markdown).toContain('[Open in tarscase](tars://session/session-1?workspace=workspace-1)');
     expect(markdown).toContain('[Old](tars://session/child?workspace=workspace-1)');
     expect(markdown).toContain('#### Thought');
     expect(markdown).toContain('Need to keep this independent.');

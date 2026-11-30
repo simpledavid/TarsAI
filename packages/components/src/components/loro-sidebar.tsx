@@ -2053,14 +2053,14 @@ export const LoroSidebar = memo(function LoroSidebar({
             </div>
           ) : (
             <span
-              aria-label="Tars"
+              aria-label="tarscase"
               {...stylex.props(
                 shellStyles.wordmark,
                 isMacOSElectronRenderer() && !isElectronFullscreen && shellStyles.macWordmark
               )}
             >
               <img src={tarsIcon} alt="" width={22} height={22} />
-              <span {...stylex.props(shellStyles.wordmarkText)}>Tars</span>
+              <span {...stylex.props(shellStyles.wordmarkText)}>tarscase</span>
             </span>
           )}
           {!isMobile ? (

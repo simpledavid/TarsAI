@@ -85,7 +85,7 @@ export class ProjectLifecyclePage {
     await expect(dialog).toBeVisible();
     await expect(
       dialog.getByText(
-        /^(Tars never deletes the original project folder or its files\.|Tars 永远不会删除原项目目录或其中的文件。)$/u
+        /^(tarscase never deletes the original project folder or its files\.|tarscase 永远不会删除原项目目录或其中的文件。)$/u
       )
     ).toBeVisible();
     const originalPath = this.requireRegisteredProject().rootPath;

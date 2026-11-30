@@ -1,20 +1,20 @@
-Tars desktop
+tarscase desktop
 
-Tars is an independent derivative of the Lody desktop workspace by LodyAI
+tarscase is an independent derivative of the Lody desktop workspace by LodyAI
 and the Lody contributors. Their copyright and attribution notices are retained.
 Upstream: https://github.com/LodyAI/Lody
 Source revision: f958e5cd6ac7551a5e2e47b497d44c01caf633c5
-Tars repository: https://github.com/simpledavid/TarsAI
+tarscase repository: https://github.com/simpledavid/tarscase
 
-Tars changes include its desktop name and icon, bundle identity, local data
+tarscase changes include its desktop name and icon, bundle identity, local data
 paths, URL schemes, release settings and packaging. The app icons under
 apps/electron/build, apps/electron/resources/icon.png and
-packages/components/src/assets/lody-icon.png were replaced with Tars artwork.
-The Tars Paper and Orbit workbench palettes extend the bundled Lody Light
+packages/components/src/assets/lody-icon.png were replaced with tarscase artwork.
+The tarscase Paper and Orbit workbench palettes extend the bundled Lody Light
 and Vesper syntax themes. Their original license notices are retained.
-Tars replaces the Aqua icon, transparent boot mark and four onboarding
-illustrations. The folded-paper illustrations were generated for Tars.
-The Tars Git history identifies the files changed from the upstream revision.
+tarscase replaces the Aqua icon, transparent boot mark and four onboarding
+illustrations. The folded-paper illustrations were generated for tarscase.
+The tarscase Git history identifies the files changed from the upstream revision.
 Lody trademarks belong to their respective owners.
 
 Lody's native iOS client originates with Innei and the lody-ios contributors.

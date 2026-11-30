@@ -157,7 +157,7 @@ describe('StorageFullGuard', () => {
       'Could not check disk space'
     );
     expect(dialog()).not.toBeNull();
-    await act(async () => button('Quit Tars')!.click());
+    await act(async () => button('Quit tarscase')!.click());
     expect(bridge.quits).toBe(1);
   });
 

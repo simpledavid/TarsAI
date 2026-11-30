@@ -9,7 +9,7 @@ export type InstallationProfile = {
   namespace: 'lody' | 'tars';
   dataDirectoryName: '.lody' | '.tars';
   desktopProtocol: 'lody' | 'tars-local';
-  desktopProductName: 'Lody' | 'Tars';
+  desktopProductName: 'Lody' | 'tarscase';
   desktopAppId: 'ai.lody.desktop' | 'dev.simpledavid.tars.desktop';
   localCliHostPort: 17_788 | 17_889;
 };
@@ -29,7 +29,7 @@ const LOCAL_PROFILE: InstallationProfile = {
   namespace: 'tars',
   dataDirectoryName: '.tars',
   desktopProtocol: 'tars-local',
-  desktopProductName: 'Tars',
+  desktopProductName: 'tarscase',
   desktopAppId: 'dev.simpledavid.tars.desktop',
   localCliHostPort: 17_889,
 };
